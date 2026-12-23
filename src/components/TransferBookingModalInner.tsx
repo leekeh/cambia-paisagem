@@ -122,7 +122,6 @@ function TransferBookingModalInnerContent({
 
   function handleSubmit(values: typeof form.values) {
     submitFormWithStatus({
-      form,
       values,
       setStatus,
       endpoint: "/api/transfer",

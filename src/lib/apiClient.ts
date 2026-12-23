@@ -1,15 +1,9 @@
-import type { UseFormReturnType } from "@mantine/form";
-
 export type FormStatus = "idle" | "loading" | "success" | "error";
 
 type SetStatus = (status: FormStatus) => void;
 
 interface ApiOkResponse {
   ok: true;
-}
-
-interface ApiErrorResponse {
-  error: string;
 }
 
 /**
@@ -61,17 +55,6 @@ type ApiEndpointMap = {
   "/api/transfer": TransferPayload;
 };
 
-class ApiClientError extends Error {
-  status: number;
-  responseBody: string;
-
-  constructor(status: number, responseBody: string) {
-    super(`Request failed with status ${status}`);
-    this.status = status;
-    this.responseBody = responseBody;
-  }
-}
-
 /**
  * Type-safe POST wrapper for API calls.
  * TEndpoint is constrained to known API endpoints.
@@ -88,8 +71,9 @@ async function postJson<TEndpoint extends keyof ApiEndpointMap>(
   });
 
   if (!res.ok) {
-    const responseBody = await res.text();
-    throw new ApiClientError(res.status, responseBody);
+    throw new Error(
+      `Request failed with status ${res.status}: ${await res.text()}`,
+    );
   }
 
   // Validate success payload shape lightly for easier debugging.
@@ -99,27 +83,7 @@ async function postJson<TEndpoint extends keyof ApiEndpointMap>(
   }
 }
 
-/**
- * Parse API error response to extract a user-friendly message.
- */
-function parseApiError(error: unknown): string {
-  if (error instanceof ApiClientError) {
-    try {
-      const json = JSON.parse(error.responseBody) as Partial<ApiErrorResponse>;
-      if (json.error && typeof json.error === "string") {
-        return json.error;
-      }
-    } catch {
-      // Ignore parse errors, fall through to generic message
-    }
-    return `Server error (${error.status})`;
-  }
-  if (error instanceof Error) return error.message;
-  return "Unknown error";
-}
-
 interface SubmitFormOptions<TValues, TEndpoint extends keyof ApiEndpointMap> {
-  form: UseFormReturnType<TValues>;
   values: TValues;
   setStatus: SetStatus;
   toPayload: (values: TValues) => ApiEndpointMap[TEndpoint];
@@ -135,7 +99,7 @@ export async function submitFormWithStatus<
   TValues,
   TEndpoint extends keyof ApiEndpointMap,
 >(options: SubmitFormOptions<TValues, TEndpoint>): Promise<void> {
-  const { form, values, setStatus, toPayload, endpoint, logLabel } = options;
+  const { values, setStatus, toPayload, endpoint, logLabel } = options;
 
   setStatus("loading");
 
@@ -145,11 +109,8 @@ export async function submitFormWithStatus<
     setStatus("success");
     // Don't reset here—let the caller decide when to reset after showing success message
   } catch (error) {
-    const userMessage = parseApiError(error);
     console.error(`${logLabel} submit failed:`, error);
     setStatus("error");
-    // Store error message in form state if needed (optional—for now just console.error)
-    (form as any)._lastError = userMessage;
   }
 }
 

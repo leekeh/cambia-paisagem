@@ -79,7 +79,6 @@ function ContactFormInner({ tours, translations: tr, lang }: Props) {
   function handleSubmit(values: typeof form.values) {
     if (isEmptyRequest) return;
     submitFormWithStatus({
-      form,
       values,
       setStatus,
       endpoint: "/api/contact-form",

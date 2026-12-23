@@ -104,7 +104,6 @@ function BookingModalInnerContent({
 
   function handleSubmit(values: typeof form.values) {
     submitFormWithStatus({
-      form,
       values,
       setStatus,
       endpoint: "/api/tour-booking",
