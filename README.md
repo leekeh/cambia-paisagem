@@ -14,6 +14,7 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm install`                | Installs dependencies                                                          |
 | `pnpm run dev`                | Starts local dev server at `localhost:4321`                                    |
 | `pnpm run build`              | Build your site to `./.cloudflare/output/`                                     |
+| `pnpm check`                  | Checks types, unused code and the email tests. Run it before you push          |
 | `pnpm run preview`            | Preview your build locally, before deploying                                   |
 | `pnpm run optimize-resources` | Optimize `.png`, `.jpg`, `.avif` resources in the assets directory             |
 | `pnpm run generate-qr-codes`  | Generates a QR Code for each available tour. Output can be found at `./output` |
@@ -42,7 +43,7 @@ Although we also use the built-in Astro image optimization features, we want to 
 ./optimize_resources.sh
 ```
 
-This script will reduce the quality of the images to 80% and resize them to a maximum dimension of 860 pixels, while maintaining the aspect ratio. The optimized images will be saved in the same directory as the original images, with snake case names and the png format. The script requires `imagemagick` to be installed on your system. You can install it using Homebrew on macOS:
+This script converts `.png`, `.jpg` and `.avif` images to WebP with a quality of 95%, and resizes them to a maximum dimension of 1024 pixels, while maintaining the aspect ratio. The optimized images are saved in the same directory with snake case names, and replace the original images. If a conversion fails, the original image is kept. The script requires `imagemagick` to be installed on your system. You can install it using Homebrew on macOS:
 
 ```sh
 brew install imagemagick
