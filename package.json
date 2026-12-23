@@ -2,6 +2,13 @@
   "name": "cambiapaisagem",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.15.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.22.0"
+    }
+  },
   "scripts": {
     "dev": "astro dev --host",
     "build": "astro build",

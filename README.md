@@ -7,6 +7,8 @@ A platform for booking private tours in Lisbon, Portugal. Hosted at [cambiatours
 
 ## Commands 👩‍💻
 
+The Node.js and pnpm versions are set in `package.json`. If you use [mise](https://mise.jdx.dev), run `mise trust` and `mise install` once to get them.
+
 All commands are run from the root of the project, from a terminal:
 
 | Command                       | Action                                                                         |

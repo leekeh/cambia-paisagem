@@ -8,3 +8,4 @@ allowBuilds:
 
 minimumReleaseAge: 10080 # 7 days
 trustPolicy: no-downgrade # Don't switch from OIDC token to personal access token
+pmOnFail: ignore # mise and CI install the pnpm version from package.json
