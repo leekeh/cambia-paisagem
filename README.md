@@ -13,12 +13,22 @@ All commands are run from the root of the project, from a terminal:
 | :---------------------------- | :----------------------------------------------------------------------------- |
 | `pnpm install`                | Installs dependencies                                                          |
 | `pnpm run dev`                | Starts local dev server at `localhost:4321`                                    |
-| `pnpm run build`              | Build your production site to `./dist/`                                        |
+| `pnpm run build`              | Build your site to `./.cloudflare/output/`                                     |
 | `pnpm run preview`            | Preview your build locally, before deploying                                   |
 | `pnpm run optimize-resources` | Optimize `.png`, `.jpg`, `.avif` resources in the assets directory             |
 | `pnpm run generate-qr-codes`  | Generates a QR Code for each available tour. Output can be found at `./output` |
 | `pnpm run astro ...`          | Run CLI commands like `astro add`, `astro check`                               |
 | `pnpm run astro -- --help`    | Get help using the Astro CLI                                                   |
+
+## Deployment 🚀
+
+Cloudflare builds and deploys automatically from GitHub. The Worker is configured in `cloudflare.config.ts`, and these commands are set in the dashboard under Settings > Build:
+
+- Build command: `pnpm build`
+- Deploy command: `npx cf deploy --prebuilt`
+- Version command (non-production branches): `npx cf workers versions create --prebuilt`
+
+`RESEND_API_KEY`, `FROM_EMAIL` and `CONTACT_EMAIL` must be stored as secrets under Settings > Variables and Secrets. Plain text variables set there are removed on deploy.
 
 ## Code guidelines 🤖
 
