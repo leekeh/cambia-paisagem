@@ -12,7 +12,7 @@ export default defineConfig({
   output: "static",
   // Astro 7 defaults to "jsx", which strips visible spaces between inline elements
   compressHTML: true,
-  adapter: cloudflare({ imageService: "passthrough" }),
+  adapter: cloudflare({ imageService: "compile" }),
   devToolbar: { enabled: false },
   integrations: [
     react(),
