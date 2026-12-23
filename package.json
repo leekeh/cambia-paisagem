@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev --host",
     "build": "astro build",
-    "check": "astro check && knip",
+    "check": "astro check && knip && pnpm test",
+    "test": "node --test",
     "preview": "astro preview",
     "astro": "astro",
     "optimize-resources": "bash optimize_resources.sh",
