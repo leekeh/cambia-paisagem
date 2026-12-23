@@ -65,9 +65,9 @@ function process_image() {
 	fi
 
 	if [[ "$scale" != "-1" ]]; then
-		mogrify -format "$OUTPUT_FORMAT" -quality "$QUALITY" -resize "$scale" "$file" &> /dev/null
+		mogrify -format "$OUTPUT_FORMAT" -quality "$QUALITY" -resize "$scale" "$file" || return 1
 	else
-		mogrify -format "$OUTPUT_FORMAT" -quality "$QUALITY" "$file" &> /dev/null
+		mogrify -format "$OUTPUT_FORMAT" -quality "$QUALITY" "$file" || return 1
 	fi
 
 	if [[ "$format" != "$OUTPUT_FORMAT" ]]; then
@@ -84,21 +84,26 @@ function process_image() {
 }
 
 function main() {
+	local failed=0
 	for directory in "${DIRECTORIES[@]}"; do
 		if [[ -d "$directory" ]]; then
 			for format in "${FORMATS_TO_PROCESS[@]}"; do
 				while IFS= read -r -d '' file; do
-					process_image "$file" "$format"
+					if ! process_image "$file" "$format"; then
+						echo -e "\n❌ ${RED} Could not convert $file. The original is kept.${RESET}"
+						failed=1
+					fi
 				done < <(find "$directory" -maxdepth 1 -type f -name "*.$format" -print0)
 			done
 		fi
 	done
+	return "$failed"
 }
 
 echo ""
 (main) &
 pid="$!"
 spinner "$pid"
-wait $pid
+wait $pid || exit 1
 
 printf "\r✅ ${GREEN} Done!${RESET}"
