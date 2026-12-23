@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  Alert,
   TextInput,
   Textarea,
   Select,
@@ -35,6 +36,7 @@ export default function ContactForm(props: Props) {
 
 function ContactFormInner({ tours, translations: tr, lang }: Props) {
   const [status, setStatus] = useState<FormStatus>("idle");
+  const [submitted, setSubmitted] = useState(false);
 
   const form = useForm({
     initialValues: {
@@ -72,7 +74,10 @@ function ContactFormInner({ tours, translations: tr, lang }: Props) {
     };
   };
 
+  const isEmptyRequest = !form.values.tour && !form.values.message.trim();
+
   function handleSubmit(values: typeof form.values) {
+    if (isEmptyRequest) return;
     submitFormWithStatus({
       form,
       values,
@@ -94,7 +99,12 @@ function ContactFormInner({ tours, translations: tr, lang }: Props) {
   const isLoading = status === "loading";
 
   return (
-    <form onSubmit={form.onSubmit(handleSubmit)}>
+    <form
+      onSubmit={(event) => {
+        setSubmitted(true);
+        form.onSubmit(handleSubmit)(event);
+      }}
+    >
       <Stack gap="sm">
         <TextInput
           label={`${tr.name} ${tr.requiredMark}`}
@@ -136,6 +146,11 @@ function ContactFormInner({ tours, translations: tr, lang }: Props) {
           {...form.getInputProps("message")}
           radius="md"
         />
+        {submitted && isEmptyRequest && (
+          <Alert color="red" radius="md">
+            {tr.messageOrTour}
+          </Alert>
+        )}
         {status === "error" && (
           <Text c="red" size="sm">
             {tr.error}

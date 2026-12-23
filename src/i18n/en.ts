@@ -137,6 +137,7 @@ export const en: Translations = {
     requiredMark: "(required)",
     tour: "Tour of Interest",
     message: "Message",
+    messageOrTour: "Select a tour or write a message",
     whatsapp: "Chat on WhatsApp",
     submit: "Send Message",
     success: "Message sent! We will reply soon.",

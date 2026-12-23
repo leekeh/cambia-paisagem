@@ -140,6 +140,7 @@ export const de: Translations = {
     tour: "Tour von Interesse",
     whatsapp: "Chatten auf WhatsApp",
     message: "Nachricht",
+    messageOrTour: "Wählen Sie eine Tour aus oder schreiben Sie eine Nachricht",
     submit: "Nachricht Senden",
     success: "Nachricht gesendet! Wir antworten bald.",
     error: "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",

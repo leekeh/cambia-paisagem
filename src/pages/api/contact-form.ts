@@ -60,6 +60,15 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
 
+    const tour = typeof body?.tour === "string" ? body.tour.trim() : "";
+    const message = typeof body?.message === "string" ? body.message.trim() : "";
+    if (!tour && !message) {
+      return new Response(
+        JSON.stringify({ error: "Tour or message is required" }),
+        { status: 400 },
+      );
+    }
+
     const ownerMessage = parseTemplate(ownerContactTemplate, body);
 
     const userMessage = parseTemplate(getUserAutoReplyTemplate(lang), { name });

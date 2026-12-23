@@ -135,6 +135,7 @@ export const pt = {
     requiredMark: "(obrigatório)",
     tour: "Tour de Interesse",
     message: "Mensagem",
+    messageOrTour: "Selecione um tour ou escreva uma mensagem",
     whatsapp: "Chat no WhatsApp",
     submit: "Enviar Mensagem",
     success: "Mensagem enviada! Responderemos em breve.",
