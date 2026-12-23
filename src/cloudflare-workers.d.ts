@@ -3,6 +3,8 @@ declare module "cloudflare:workers" {
     RESEND_API_KEY: string;
     FROM_EMAIL: string;
     CONTACT_EMAIL: string;
-    [key: string]: string | undefined;
+    FORM_RATE_LIMIT: {
+      limit(options: { key: string }): Promise<{ success: boolean }>;
+    };
   };
 }

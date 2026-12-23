@@ -76,6 +76,6 @@ The generated QR codes will be named after it's tour's name and can be found at 
 - ~~add tours received in email~~
 - ~~properly configure environmental variables for production and development~~
 - Add support for web mcp to send email requests
-- add rate limiting to the contact apis
+- ~~add rate limiting to the contact apis~~
 - redirect on the server automatically to the correct language based on the browser settings. Dependent on https://github.com/withastro/astro/pull/15686
 - ~~fix env vars in production~~

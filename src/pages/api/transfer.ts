@@ -7,7 +7,12 @@ import {
   getUserAutoReplyTemplate,
 } from "../../lib/email/templates";
 import { sendEmails } from "../../lib/email/sender";
-import { validateEmail, validatePhone } from "../../lib/validators";
+import { rejectTooManyRequests } from "../../lib/formGuard";
+import {
+  validateEmail,
+  validateName,
+  validatePhone,
+} from "../../lib/validators";
 import { env as cloudflareEnv } from "cloudflare:workers";
 
 function normalizeTransferType(value: unknown): string {
@@ -31,6 +36,9 @@ function normalizeTransferType(value: unknown): string {
 
 export const POST: APIRoute = async ({ request }) => {
   try {
+    const tooMany = await rejectTooManyRequests(request);
+    if (tooMany) return tooMany;
+
     const body = await request.json();
 
     const name = typeof body?.name === "string" ? body.name.trim() : "";
@@ -47,6 +55,13 @@ export const POST: APIRoute = async ({ request }) => {
 
     if (!email) {
       return new Response(JSON.stringify({ error: "Email is required" }), {
+        status: 400,
+      });
+    }
+
+    const nameError = validateName(name);
+    if (nameError) {
+      return new Response(JSON.stringify({ error: nameError }), {
         status: 400,
       });
     }
