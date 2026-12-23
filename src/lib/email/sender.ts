@@ -25,24 +25,27 @@ if (!env.resendApiKey || !env.fromEmail || !env.contactEmail) {
   );
 }
 
-export async function sendEmails(messages: OutgoingEmail[]): Promise<void> {
+/**
+ * Sends the request to the owner, then the auto-reply to the visitor.
+ * Throws only if the owner's email fails: the request itself is then lost.
+ */
+export async function sendEmails(
+  ownerMessage: OutgoingEmail,
+  autoReply: OutgoingEmail,
+): Promise<void> {
   if (!env.resendApiKey || !env.fromEmail || !env.contactEmail) {
     // return an error
     throw new Error("Missing environment variables for sending emails");
   }
   const resend = new Resend(env.resendApiKey);
+  const from = env.fromEmail;
 
-  for (const message of messages) {
-    const { error } = await resend.emails.send({
-      from: env.fromEmail,
-      to: message.to,
-      subject: message.subject,
-      html: message.html,
-      replyTo: message.replyTo,
-    });
+  const { error } = await resend.emails.send({ from, ...ownerMessage });
+  if (error) throw new Error(error.message);
 
-    if (error) {
-      throw new Error(error.message);
-    }
-  }
+  const { error: autoReplyError } = await resend.emails.send({
+    from,
+    ...autoReply,
+  });
+  if (autoReplyError) console.error("Auto-reply failed:", autoReplyError);
 }

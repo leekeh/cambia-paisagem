@@ -64,7 +64,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const userMessage = parseTemplate(getUserAutoReplyTemplate(lang), { name });
 
-    await sendEmails([
+    await sendEmails(
       {
         to: cloudflareEnv.CONTACT_EMAIL,
         subject: ownerMessage.subject,
@@ -76,7 +76,7 @@ export const POST: APIRoute = async ({ request }) => {
         subject: userMessage.subject,
         html: userMessage.html,
       },
-    ]);
+    );
 
     return new Response(JSON.stringify({ ok: true }), { status: 200 });
   } catch (error) {
