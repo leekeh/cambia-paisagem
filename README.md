@@ -40,16 +40,12 @@ Use Astro if possible to improve static rendering and performance. We use React 
 Although we also use the built-in Astro image optimization features, we want to optimize the images before adding them to the project, to reduce the size of the repository. To optimize the images, run the following command in the terminal:
 
 ```sh
-./optimize_resources.sh
+pnpm optimize-resources
 ```
 
-This script converts `.png`, `.jpg` and `.avif` images to WebP with a quality of 95%, and resizes them to a maximum dimension of 1024 pixels, while maintaining the aspect ratio. The optimized images are saved in the same directory with snake case names, and replace the original images. If a conversion fails, the original image is kept. The script requires `imagemagick` to be installed on your system. You can install it using Homebrew on macOS:
+This script converts `.png`, `.jpg` and `.avif` images to WebP with a quality of 95%, and resizes them to a maximum dimension of 1024 pixels, while maintaining the aspect ratio. The optimized images are saved in the same directory with snake case names, and replace the original images. If a conversion fails, the original image is kept.
 
-```sh
-brew install imagemagick
-```
-
-You can tweak the optimization settings by changing the `QUALITY` and `MAX_DIMENSION` variables in the script. The script will process all images in the specified directories, so make sure to add any new directories that contain images to the `DIRECTORIES` array.
+You can tweak the optimization settings by changing the `QUALITY` and `MAX_DIMENSION` values in `optimize_resources.mjs`. The script processes all images in `src/assets/images`, including new directories.
 
 ## Generating QR Code for the Tours 🤳
 
