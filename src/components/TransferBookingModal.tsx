@@ -1,5 +1,6 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy } from "react";
 import type { Translations } from "../i18n/pt";
+import ModalButton from "./ModalButton";
 
 interface Props {
   lang: string;
@@ -13,57 +14,16 @@ interface Props {
   };
 }
 
-const TransferBookingModalInner = lazy(
-  () => import("./TransferBookingModalInner.tsx"),
-);
+const loadInner = () => import("./TransferBookingModalInner.tsx");
+const TransferBookingModalInner = lazy(loadInner);
 
 export default function TransferBookingModal(props: Props) {
-  const [loadInner, setLoadInner] = useState(false);
-  const [openSignal, setOpenSignal] = useState(0);
-  const [innerReady, setInnerReady] = useState(false);
-  const [isOpening, setIsOpening] = useState(false);
-
-  const preload = () => {
-    void import("./TransferBookingModalInner.tsx");
-  };
-
-  const openModal = () => {
-    setLoadInner(true);
-    if (!innerReady) {
-      setIsOpening(true);
-    }
-    setOpenSignal((value) => value + 1);
-  };
-
-  const handleInnerReady = () => {
-    setInnerReady(true);
-    setIsOpening(false);
-  };
-
   return (
-    <>
-      <button
-        type="button"
-        className="btn btn-outline"
-        onClick={openModal}
-        onMouseEnter={preload}
-        onFocus={preload}
-        aria-busy={isOpening}
-        disabled={isOpening}
-      >
-        {isOpening && <span className="btn-spinner" aria-hidden="true" />}
-        <span>{props.ctaLabel ?? props.translations.transfer.cta}</span>
-      </button>
-
-      {loadInner && (
-        <Suspense fallback={null}>
-          <TransferBookingModalInner
-            {...props}
-            openSignal={openSignal}
-            onReady={handleInnerReady}
-          />
-        </Suspense>
-      )}
-    </>
+    <ModalButton
+      label={props.ctaLabel ?? props.translations.transfer.cta}
+      preload={loadInner}
+    >
+      {(modalProps) => <TransferBookingModalInner {...props} {...modalProps} />}
+    </ModalButton>
   );
 }

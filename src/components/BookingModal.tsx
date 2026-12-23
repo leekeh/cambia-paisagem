@@ -1,5 +1,6 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy } from "react";
 import type { Translations } from "../i18n/pt";
+import ModalButton from "./ModalButton";
 
 interface Props {
   tourTitle: string;
@@ -11,56 +12,17 @@ interface Props {
   };
 }
 
-const BookingModalInner = lazy(() => import("./BookingModalInner.tsx"));
+const loadInner = () => import("./BookingModalInner.tsx");
+const BookingModalInner = lazy(loadInner);
 
 export default function BookingModal(props: Props) {
-  const [loadInner, setLoadInner] = useState(false);
-  const [openSignal, setOpenSignal] = useState(0);
-  const [innerReady, setInnerReady] = useState(false);
-  const [isOpening, setIsOpening] = useState(false);
-
-  const preload = () => {
-    void import("./BookingModalInner.tsx");
-  };
-
-  const openModal = () => {
-    setLoadInner(true);
-    if (!innerReady) {
-      setIsOpening(true);
-    }
-    setOpenSignal((value) => value + 1);
-  };
-
-  const handleInnerReady = () => {
-    setInnerReady(true);
-    setIsOpening(false);
-  };
-
   return (
-    <>
-      <button
-        type="button"
-        className="btn btn-outline"
-        onClick={openModal}
-        onMouseEnter={preload}
-        onFocus={preload}
-        aria-busy={isOpening}
-        disabled={isOpening}
-        style={{ minWidth: 180 }}
-      >
-        {isOpening && <span className="btn-spinner" aria-hidden="true" />}
-        <span>{props.translations.tours.book}</span>
-      </button>
-
-      {loadInner && (
-        <Suspense fallback={null}>
-          <BookingModalInner
-            {...props}
-            openSignal={openSignal}
-            onReady={handleInnerReady}
-          />
-        </Suspense>
-      )}
-    </>
+    <ModalButton
+      label={props.translations.tours.book}
+      preload={loadInner}
+      style={{ minWidth: 180 }}
+    >
+      {(modalProps) => <BookingModalInner {...props} {...modalProps} />}
+    </ModalButton>
   );
 }
