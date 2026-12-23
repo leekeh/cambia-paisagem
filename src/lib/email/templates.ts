@@ -33,6 +33,7 @@ Informações de contacto:
 | ---------------- | --------- |
 | Email            | {{email}} |
 | Telemóvel        | {{phone}} |
+| Tour             | {{tour}}  |
 | Idioma utilizado | {{lang}}  |
 `;
 
