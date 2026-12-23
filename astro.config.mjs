@@ -10,6 +10,8 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://www.cambiatours.com",
   output: "static",
+  // Astro 7 defaults to "jsx", which strips visible spaces between inline elements
+  compressHTML: true,
   adapter: cloudflare({ imageService: "passthrough" }),
   devToolbar: { enabled: false },
   integrations: [
