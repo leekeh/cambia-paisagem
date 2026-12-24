@@ -1,0 +1,119 @@
+---
+interface Props {
+  name: "flower" | "bird" | "heart" | "bus";
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+const viewBoxes = {
+  flower: "-70 -70 140 140",
+  bird: "-60 -76 240 130",
+  heart: "-80 -74 160 150",
+  bus: "-6 -6 206 108",
+};
+const angles = [0, 45, 90, 135, 180, 225, 270, 315];
+---
+
+<svg
+  class:list={["motif", className]}
+  viewBox={viewBoxes[name]}
+  aria-hidden="true"
+>
+  {
+    name === "flower" && (
+      <>
+        {angles.map((angle, i) => (
+          <path
+            class={i % 2 ? "b" : "a"}
+            transform={`rotate(${angle})`}
+            d="M0-20C-16-30-15-58 0-66C15-58 16-30 0-20z"
+          />
+        ))}
+        <circle class="c" r="15" />
+      </>
+    )
+  }
+  {
+    name === "bird" && (
+      <>
+        <path
+          class="c"
+          d="M0 0q40-62 104-40 10-34 44-26l22 14-22 8q0 62-62 74-46 8-86-30l-54 24q8-34 54-24z"
+        />
+        <path class="b" d="M26 0q38-32 74 0-38 30-74 0z" />
+        <path class="line" d="M40 0h46M-38 14l24-10M112-24q10 14 4 30" />
+        <circle class="eye" cx="142" cy="-47" r="4" />
+      </>
+    )
+  }
+  {
+    name === "heart" && (
+      <>
+        <path
+          class="d"
+          d="M0 68C-50 34-74 6-74-24C-74-52-54-68-34-68C-16-68-4-56 0-42C4-56 16-68 34-68C54-68 74-52 74-24C74 6 50 34 0 68z"
+        />
+        {angles.map((angle, i) => (
+          <path
+            class={i % 2 ? "b" : "a"}
+            transform={`translate(0-12) rotate(${angle}) scale(.52)`}
+            d="M0-20C-16-30-15-58 0-66C15-58 16-30 0-20z"
+          />
+        ))}
+        <circle class="c" cy="-12" r="8" />
+      </>
+    )
+  }
+  {
+    name === "bus" && (
+      <>
+        <path
+          class="d"
+          d="M0 78V22Q0 0 22 0H150q24 0 34 28l10 26v24z"
+        />
+        <path
+          class="a"
+          d="M14 14h32v26H14zM54 14h32v26H54zM94 14h32v26H94zM134 14h16q12 0 20 26h-36z"
+        />
+        <path class="line" d="M4 56h184" />
+        <circle class="c" cx="42" cy="80" r="16" />
+        <circle class="c" cx="152" cy="80" r="16" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .motif {
+    overflow: visible;
+  }
+  path,
+  circle {
+    stroke: var(--motif-stitch, var(--white));
+    stroke-width: 3;
+    stroke-dasharray: 7 4;
+    stroke-linejoin: round;
+  }
+  .a {
+    fill: var(--motif-a, var(--white));
+    stroke: none;
+  }
+  .b {
+    fill: var(--yellow);
+    stroke: none;
+  }
+  .c {
+    fill: var(--blue);
+  }
+  .d {
+    fill: var(--red);
+  }
+  .line {
+    fill: none;
+  }
+  .eye {
+    fill: var(--white);
+    stroke: none;
+  }
+</style>

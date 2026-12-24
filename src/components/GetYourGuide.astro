@@ -1,0 +1,44 @@
+---
+import type { Lang } from "../i18n/index";
+import { useTranslations } from "../i18n/index";
+import { getYourGuideUrl } from "../config";
+import Motif from "./Motif.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { home } = useTranslations(Astro.props.lang);
+---
+
+<aside class="cloth-blue get-your-guide">
+  <Motif name="heart" />
+  <h3>{home.getYourGuideTitle}</h3>
+  <a
+    href={getYourGuideUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn">{home.getYourGuideLink}</a
+  >
+</aside>
+
+<style>
+  .get-your-guide {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    margin-top: var(--space-12);
+    padding: var(--space-6) var(--space-8);
+    border-radius: var(--radius);
+    outline: var(--stitch) var(--white);
+    outline-offset: -8px;
+  }
+  .get-your-guide :global(.motif) {
+    width: 4.5rem;
+  }
+  h3 {
+    flex: 1 1 16rem;
+    font-size: var(--text-xl);
+  }
+</style>

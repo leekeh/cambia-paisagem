@@ -2,116 +2,75 @@
 import type { Lang } from "../i18n/index";
 import { t, useTranslations } from "../i18n/index";
 import type { CollectionEntry } from "astro:content";
+import Stars from "./Stars.astro";
 
 interface Props {
   review: CollectionEntry<"reviews">;
   lang: Lang;
+  /** The tour of the review, for pages that are not about that tour */
+  tourTitle?: string;
 }
 
-const { review, lang } = Astro.props;
-
+const { review, lang, tourTitle } = Astro.props;
+const { data } = review;
 const tr = useTranslations(lang);
 
-const languageFormatter = new Intl.DisplayNames([lang], { type: "language" });
-
-const { data } = review;
-const formattedDate = data.date
-  ? new Date(data.date).toLocaleDateString(
-      lang === "pt" ? "pt-PT" : lang === "de" ? "de-DE" : "en-GB",
-      { year: "numeric", month: "short", day: "numeric" },
-    )
-  : null;
+const languageName = new Intl.DisplayNames([lang], { type: "language" });
+const date = new Date(data.date).toLocaleDateString(
+  lang === "pt" ? "pt-PT" : lang === "de" ? "de-DE" : "en-GB",
+  { year: "numeric", month: "long", day: "numeric" },
+);
 ---
 
-<article class="review-card">
-  <div
-    class="review-card__stars"
-    role="img"
-    aria-label={tr.a11y.starRating.replaceAll(
-      "%rating%",
-      data.rating.toString(),
-    )}
-  >
+<figure class="review">
+  <Stars
+    rating={data.rating}
+    label={tr.a11y.starRating.replace("%rating%", String(data.rating))}
+  />
+  <blockquote>
+    <p class="review__summary">{t(data.summary, lang)}</p>
+    <p>{t(data.content, lang)}</p>
+  </blockquote>
+  <figcaption>
+    <strong>{data.author}</strong>, <time datetime={data.date}>{date}</time>
     {
-      Array.from({ length: 5 }).map((_, i) => (
-        <span
-          aria-hidden="true"
-          style={
-            i < data.rating
-              ? "color: var(--color-star)"
-              : "color: var(--color-border)"
-          }
-        >
-          ★
-        </span>
-      ))
+      tourTitle && (
+        <a href={`/${lang}/tours/${data.tourSlug}`} class="review__tour">
+          {tourTitle}
+        </a>
+      )
     }
-  </div>
-  <p class="review-card__content">"{t(data.content, lang)}"</p>
-  <footer class="review-card__footer">
-    <span class="review-card__author">{data.author}</span>
-    {formattedDate && <span class="review-card__date">{formattedDate}</span>}
     {
-      data.originalLanguage && lang !== data.originalLanguage && (
-        <span class="review-card__original-language">
+      lang !== data.originalLanguage && (
+        <span>
           {tr.reviews.originalLanguage.replace(
             "%language%",
-            languageFormatter.of(data.originalLanguage) ||
-              data.originalLanguage.toUpperCase(),
+            languageName.of(data.originalLanguage) ?? data.originalLanguage,
           )}
         </span>
       )
     }
-  </footer>
-</article>
+  </figcaption>
+</figure>
 
 <style>
-  .review-card {
-    background: var(--color-bg-card);
-    border-radius: var(--radius-md);
-    padding: var(--space-6);
-    box-shadow: var(--shadow-card);
+  .review {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 3px dashed var(--thread);
   }
-
-  .review-card__stars {
-    display: flex;
-    gap: 2px;
-    margin-bottom: var(--space-4);
-    color: var(--color-star);
-    font-size: var(--text-xl);
-  }
-
-  .review-card__content {
-    font-size: var(--text-base);
+  .review__summary {
+    font: 700 var(--text-xl) / 1.2 var(--font-display);
     margin-bottom: var(--space-3);
-    line-height: 1.5;
+    text-wrap: balance;
   }
-
-  .review-card__footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .review-card__author {
+  figcaption {
     font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--color-text-muted);
+    color: var(--muted);
   }
-
-  .review-card__date {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    opacity: 0.7;
-  }
-
-  .review-card__original-language {
-    width: 100%;
-    text-align: center;
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-    font-style: italic;
+  figcaption :is(a, span) {
+    display: block;
   }
 </style>

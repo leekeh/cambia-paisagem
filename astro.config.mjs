@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import react from "@astrojs/react";
 
 import cloudflare from "@astrojs/cloudflare";
 
@@ -15,7 +14,6 @@ export default defineConfig({
   adapter: cloudflare({ imageService: "compile" }),
   devToolbar: { enabled: false },
   integrations: [
-    react(),
     sitemap({
       i18n: {
         defaultLocale: "en",
@@ -27,24 +25,11 @@ export default defineConfig({
       },
     }),
   ],
-  vite: {
-    optimizeDeps: {
-      include: [
-        "@mantine/core",
-        "@mantine/dates",
-        "@mantine/form",
-        "@mantine/hooks",
-        "dayjs",
-        "dayjs/locale/pt",
-        "dayjs/locale/de",
-      ],
-    },
-  },
   i18n: {
     defaultLocale: "en",
     locales: ["pt", "en", "de"],
     routing: {
-      prefixDefaultLocale: false,
+      prefixDefaultLocale: true,
       redirectToDefaultLocale: false,
     },
   },

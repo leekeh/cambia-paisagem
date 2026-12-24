@@ -6,16 +6,16 @@ export const en: Translations = {
     reviews: "Reviews",
     contact: "Contact",
     language: "Language",
+    transfers: "Transfers",
   },
   hero: {
     tagline: "Portugal tailored for you",
-    cta: "Tours",
+    subtitle: "Private tours for groups, in and around Lisbon",
+    ask: "Ask Nuno",
   },
   home: {
-    featuredTitle: "Most Requested",
     reviewsTitle: "Client Reviews",
     contactTitle: "Contact",
-    servicesTitle: "Services",
     privateTaxiTitle: "Private Taxi Services",
     privateTaxiDescription:
       "We offer reliable private taxi services for all types of local and long-distance journeys. Whether you need a quick transfer within the city or a comfortable ride to another destination, we ensure a safe, punctual, and professional service tailored to your needs.",
@@ -26,30 +26,30 @@ export const en: Translations = {
       "We provide comfortable and reliable transfers between Lisbon Airport or cruise terminals and your hotel, as well as return journeys in the opposite direction. Enjoy a smooth, stress-free arrival or departure with a professional driver, punctual service, and assistance with your luggage.",
     airportTransferNote:
       "Available on request, with flexible scheduling to match your flight or cruise times.",
-    viewMore: "View More",
     sendMessage: "Send Message",
     allReviews: "See All Reviews",
     allTours: "View All Tours",
-    bookNow: "Book Now",
-    messageNow: "Message",
+    featuredTitle: "Featured Tours",
+    transferTitle: "Need a ride?",
+    nunoTitle: "Meet Nuno",
+    nunoText:
+      "Nuno answers every request himself and shapes the tour around your group. Want an extra stop? Just ask.",
+    // PLACEHOLDER: remove when the photo and text of Nuno are ready
+    nunoPhotoPlaceholder: "Photo of Nuno coming soon",
+    nunoBioPlaceholder: "Coming soon: a few words from Nuno.",
+    getYourGuideTitle: "Nuno is on GetYourGuide too",
+    getYourGuideLink: "See the GetYourGuide page",
   },
   tours: {
     pageTitle: "Our Tours",
     sortLabel: "Sort by",
     sortPrice: "Price",
     sortDuration: "Duration",
-    filterDurationMax: "Max duration",
-    filterDurationMin: "Min duration",
     from: "From",
-    book: "Book",
     highlights: "Highlights",
     itinerary: "Sample itinerary",
     duration: "Duration",
     price: "Price",
-    all: "All",
-    noResults: "No tours found.",
-    nextStep: "Next Step",
-    prevStep: "Previous Step",
     jumpStep: "Go to step %step%",
     sharedConditionsTitle: "Terms & Conditions",
     sharedConditionsIntro:
@@ -64,12 +64,13 @@ export const en: Translations = {
     sharedConditionsTransfers:
       "Transfers are available separately as an additional service.",
     sharedConditionsTransfersLink: "Book transfer",
-    whatsappCTA: "Message on WhatsApp",
     whatsappMessage: "Hello, I'm interested in the {tour} tour.",
+    all: "All",
+    halfDay: "Up to 5 hours",
+    fullDay: "Full day",
   },
   reviews: {
     pageTitle: "Client Reviews",
-    backHome: "Back to home",
     originalLanguage: "Translated from %language%",
   },
   booking: {
@@ -106,7 +107,6 @@ export const en: Translations = {
     requiredMark: "(required)",
     emailInvalid: "Invalid email format",
     phoneInvalid: "Invalid phone format",
-    timeInvalid: "Invalid time format (24h)",
     pickupPlaceholder: "e.g. Lisbon airport",
     dropoffPlaceholder: "e.g. Your hotel",
     submit: "Send Request",
@@ -117,12 +117,7 @@ export const en: Translations = {
     privateTaxiWhatsapp: "I'm interested in your private taxi services.",
     airportTransferWhatsapp:
       "I'm interested in your airport/cruise port transfer services.",
-    privateTaxiModalTitle: "Book Private Taxi",
-    airportTransferModalTitle: "Book Airport/Cruise Transfer",
-    privateTaxiPickupPlaceholder: "e.g. Your hotel in Lisbon",
-    privateTaxiDropoffPlaceholder: "e.g. Cascais or another destination",
-    airportTransferPickupPlaceholder: "e.g. Lisbon Airport",
-    airportTransferDropoffPlaceholder: "e.g. Your hotel or cruise terminal",
+    service: "Service",
   },
   contact: {
     pageTitle: "Contact",
@@ -148,6 +143,7 @@ export const en: Translations = {
     siteName: "Cambia Paisagem",
     description:
       "Private tours in Lisbon and Portugal. Discover Portugal tailored for you.",
+    rights: "All rights reserved.",
   },
   errors: {
     notFoundTitle: "Page Not Found",
@@ -159,5 +155,9 @@ export const en: Translations = {
   a11y: {
     toggleNavigation: "Toggle navigation menu",
     starRating: "%rating% out of 5 stars",
+    playSong: "Play our song",
+    pauseSong: "Pause the song",
+    playVideo: "Play video",
+    pauseVideo: "Pause video",
   },
 };

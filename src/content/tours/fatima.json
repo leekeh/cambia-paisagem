@@ -4,21 +4,21 @@
   "price": 70,
   "duration": 8,
   "title": {
-    "pt": "Fatima Peregrinacao Tour - fe e espiritualidade",
+    "pt": "Fátima Peregrinação Tour - fé e espiritualidade",
     "en": "Fatima Pilgrimage Tour - faith and spirituality",
-    "de": "Fatima Pilgerreise - Glaube und Spiritualitaet"
+    "de": "Fatima Pilgerreise - Glaube und Spiritualität"
   },
   "description": {
-    "pt": "O Santuario de Fatima e um dos mais importantes centros de peregrinacao do mundo catolico. Todos os anos, milhoes de peregrinos visitam este local sagrado para recordar as aparicoes de Nossa Senhora aos tres pastorinhos em 1917. Neste tour exploramos os principais locais ligados a historia das aparicoes, incluindo a Capelinha das Aparicoes, as basilicas do santuario e os lugares onde viveram Lucia, Jacinta e Francisco. Para alem do seu significado religioso, Fatima tornou-se tambem um simbolo de fe e espiritualidade reconhecido internacionalmente. Inclui transporte privado, motorista profissional e agua. Guia oficial disponivel como opcional.",
+    "pt": "O Santuário de Fátima é um dos mais importantes centros de peregrinação do mundo católico. Todos os anos, milhões de peregrinos visitam este local sagrado para recordar as aparições de Nossa Senhora aos três pastorinhos em 1917. Neste tour exploramos os principais locais ligados à história das aparições, incluindo a Capelinha das Aparições, as basílicas do santuário e os lugares onde viveram Lúcia, Jacinta e Francisco. Para além do seu significado religioso, Fátima tornou-se também um símbolo de fé e espiritualidade reconhecido internacionalmente. Inclui transporte privado, motorista profissional e água. Guia oficial disponível como opcional.",
     "en": "The Sanctuary of Fatima is one of the most important pilgrimage centers in the Catholic world. Every year, millions of pilgrims visit this sacred place to remember the apparitions of Our Lady to the three shepherd children in 1917. On this tour we explore the main places connected to the apparition history, including the Chapel of the Apparitions, the sanctuary basilicas, and the places where Lucia, Jacinta and Francisco lived. Beyond its religious meaning, Fatima has also become an internationally recognized symbol of faith and spirituality. Includes private transport, professional driver and water. Official guide available as an optional extra.",
-    "de": "Das Heiligtum von Fatima ist eines der wichtigsten Pilgerzentren der katholischen Welt. Jedes Jahr besuchen Millionen von Pilgern diesen heiligen Ort, um an die Erscheinungen Unserer Lieben Frau vor den drei Hirtenkindern im Jahr 1917 zu erinnern. Auf dieser Tour besuchen wir die wichtigsten Orte der Erscheinungsgeschichte, darunter die Erscheinungskapelle, die Basiliken des Heiligtums und die Orte, an denen Lucia, Jacinta und Francisco lebten. Neben seiner religioesen Bedeutung ist Fatima auch ein international anerkanntes Symbol fuer Glauben und Spiritualitaet geworden. Enthalten sind privater Transport, professioneller Fahrer und Wasser. Ein offizieller Guide ist optional verfuegbar."
+    "de": "Das Heiligtum von Fatima ist eines der wichtigsten Pilgerzentren der katholischen Welt. Jedes Jahr besuchen Millionen von Pilgern diesen heiligen Ort, um an die Erscheinungen Unserer Lieben Frau vor den drei Hirtenkindern im Jahr 1917 zu erinnern. Auf dieser Tour besuchen wir die wichtigsten Orte der Erscheinungsgeschichte, darunter die Erscheinungskapelle, die Basiliken des Heiligtums und die Orte, an denen Lucia, Jacinta und Francisco lebten. Neben seiner religiösen Bedeutung ist Fatima auch ein international anerkanntes Symbol für Glauben und Spiritualität geworden. Enthalten sind privater Transport, professioneller Fahrer und Wasser. Ein offizieller Guide ist optional verfügbar."
   },
   "highlights": {
     "pt": [
-      "Santuario de Fatima",
-      "Capelinha das Aparicoes",
-      "Basilica de Nossa Senhora do Rosario",
-      "Basilica da Santissima Trindade",
+      "Santuário de Fátima",
+      "Capelinha das Aparições",
+      "Basílica de Nossa Senhora do Rosário",
+      "Basílica da Santíssima Trindade",
       "Valinhos",
       "Casas dos Pastorinhos"
     ],
@@ -36,7 +36,7 @@
       "Basilika Unserer Lieben Frau vom Rosenkranz",
       "Basilika der Heiligsten Dreifaltigkeit",
       "Valinhos",
-      "Hirtenhaeuser"
+      "Hirtenhäuser"
     ]
   },
   "steps": [
@@ -48,9 +48,9 @@
         "de": "Hotelabholung"
       },
       "description": {
-        "pt": "Saida de Lisboa em direcao a Fatima. Durante o trajeto e apresentada a historia das aparicoes de 1917 e o contexto religioso e historico da regiao.",
+        "pt": "Saída de Lisboa em direção a Fátima. Durante o trajeto é apresentada a história das aparições de 1917 e o contexto religioso e histórico da região.",
         "en": "Departure from Lisbon towards Fatima. During the drive, we present the story of the 1917 apparitions and the religious and historical context of the region.",
-        "de": "Abfahrt von Lissabon in Richtung Fatima. Waehrend der Fahrt erzaehlen wir die Geschichte der Erscheinungen von 1917 sowie den religioesen und historischen Kontext der Region."
+        "de": "Abfahrt von Lissabon in Richtung Fatima. Während der Fahrt erzählen wir die Geschichte der Erscheinungen von 1917 sowie den religiösen und historischen Kontext der Region."
       },
       "coordinates": {
         "lat": 38.7169,
@@ -62,12 +62,12 @@
     {
       "time": 10.5,
       "title": {
-        "pt": "Santuario de Fatima",
+        "pt": "Santuário de Fátima",
         "en": "Sanctuary of Fatima",
         "de": "Heiligtum von Fatima"
       },
       "description": {
-        "pt": "O Santuario de Fatima tornou-se um dos principais locais de peregrinacao catolica apos as aparicoes de Nossa Senhora a tres criancas pastoras: Lucia, Jacinta e Francisco. As aparicoes ocorreram entre maio e outubro de 1917 e atrairam milhares de pessoas ao longo dos anos.",
+        "pt": "O Santuário de Fátima tornou-se um dos principais locais de peregrinação católica após as aparições de Nossa Senhora a três crianças pastoras: Lúcia, Jacinta e Francisco. As aparições ocorreram entre maio e outubro de 1917 e atraíram milhares de pessoas ao longo dos anos.",
         "en": "The Sanctuary of Fatima became one of the leading Catholic pilgrimage sites after the apparitions of Our Lady to three shepherd children: Lucia, Jacinta and Francisco. The apparitions took place between May and October 1917 and attracted thousands of people over the years.",
         "de": "Das Heiligtum von Fatima wurde nach den Erscheinungen Unserer Lieben Frau vor drei Hirtenkindern - Lucia, Jacinta und Francisco - zu einem der wichtigsten katholischen Pilgerorte. Die Erscheinungen fanden zwischen Mai und Oktober 1917 statt und zogen im Laufe der Jahre Tausende von Menschen an."
       },
@@ -80,14 +80,14 @@
     {
       "time": 11,
       "title": {
-        "pt": "Capelinha das Aparicoes",
+        "pt": "Capelinha das Aparições",
         "en": "Chapel of the Apparitions",
         "de": "Erscheinungskapelle"
       },
       "description": {
-        "pt": "A Capelinha das Aparicoes marca o local exato onde, segundo a tradicao, Nossa Senhora apareceu aos tres pastorinhos. Este e o coracao espiritual do santuario e um local de oracao para peregrinos de todo o mundo.",
+        "pt": "A Capelinha das Aparições marca o local exato onde, segundo a tradição, Nossa Senhora apareceu aos três pastorinhos. Este é o coração espiritual do santuário e um local de oração para peregrinos de todo o mundo.",
         "en": "The Chapel of the Apparitions marks the exact place where, according to tradition, Our Lady appeared to the three shepherd children. This is the spiritual heart of the sanctuary and a place of prayer for pilgrims from all over the world.",
-        "de": "Die Erscheinungskapelle markiert den genauen Ort, an dem nach der Ueberlieferung Unsere Liebe Frau den drei Hirtenkindern erschien. Dies ist das spirituelle Herz des Heiligtums und ein Gebetsort fuer Pilger aus der ganzen Welt."
+        "de": "Die Erscheinungskapelle markiert den genauen Ort, an dem nach der Überlieferung Unsere Liebe Frau den drei Hirtenkindern erschien. Dies ist das spirituelle Herz des Heiligtums und ein Gebetsort für Pilger aus der ganzen Welt."
       },
       "coordinates": {
         "lat": 39.6316619,
@@ -98,14 +98,14 @@
     {
       "time": 11.5,
       "title": {
-        "pt": "Basilica de Nossa Senhora do Rosario",
+        "pt": "Basílica de Nossa Senhora do Rosário",
         "en": "Basilica of Our Lady of the Rosary",
         "de": "Basilika Unserer Lieben Frau vom Rosenkranz"
       },
       "description": {
-        "pt": "A Basilica foi construida no inicio do seculo XX e alberga os tumulos dos tres pastorinhos. O edificio destaca-se pela sua arquitetura classica e pela torre central que domina toda a praca do santuario.",
+        "pt": "A Basílica foi construída no início do século XX e alberga os túmulos dos três pastorinhos. O edifício destaca-se pela sua arquitetura clássica e pela torre central que domina toda a praça do santuário.",
         "en": "The basilica was built in the early 20th century and houses the tombs of the three shepherd children. The building stands out for its classical architecture and the central tower that dominates the sanctuary square.",
-        "de": "Die Basilika wurde zu Beginn des 20. Jahrhunderts erbaut und beherbergt die Graeber der drei Hirtenkinder. Das Gebaeude zeichnet sich durch seine klassische Architektur und den zentralen Turm aus, der den Platz des Heiligtums praegt."
+        "de": "Die Basilika wurde zu Beginn des 20. Jahrhunderts erbaut und beherbergt die Gräber der drei Hirtenkinder. Das Gebäude zeichnet sich durch seine klassische Architektur und den zentralen Turm aus, der den Platz des Heiligtums prägt."
       },
       "coordinates": {
         "lat": 39.6323334,
@@ -116,14 +116,14 @@
     {
       "time": 12,
       "title": {
-        "pt": "Basilica da Santissima Trindade",
+        "pt": "Basílica da Santíssima Trindade",
         "en": "Basilica of the Holy Trinity",
         "de": "Basilika der Heiligsten Dreifaltigkeit"
       },
       "description": {
-        "pt": "Inaugurada em 2007, esta basilica moderna e uma das maiores igrejas catolicas do mundo. Foi construida para receber o crescente numero de peregrinos que visitam Fatima todos os anos.",
+        "pt": "Inaugurada em 2007, esta basílica moderna é uma das maiores igrejas católicas do mundo. Foi construída para receber o crescente número de peregrinos que visitam Fátima todos os anos.",
         "en": "Opened in 2007, this modern basilica is one of the largest Catholic churches in the world. It was built to receive the growing number of pilgrims who visit Fatima every year.",
-        "de": "Diese moderne Basilika wurde 2007 eingeweiht und ist eine der groessten katholischen Kirchen der Welt. Sie wurde errichtet, um die wachsende Zahl von Pilgern aufzunehmen, die Fatima jedes Jahr besuchen."
+        "de": "Diese moderne Basilika wurde 2007 eingeweiht und ist eine der größten katholischen Kirchen der Welt. Sie wurde errichtet, um die wachsende Zahl von Pilgern aufzunehmen, die Fatima jedes Jahr besuchen."
       },
       "coordinates": {
         "lat": 39.6292877,
@@ -135,14 +135,14 @@
     {
       "time": 13,
       "title": {
-        "pt": "Tempo livre para almoco ou oracao",
+        "pt": "Tempo livre para almoço ou oração",
         "en": "Free time for lunch or prayer",
-        "de": "Freie Zeit fuer Mittagessen oder Gebet"
+        "de": "Freie Zeit für Mittagessen oder Gebet"
       },
       "description": {
-        "pt": "Tempo livre para almoco ou para explorar o santuario com mais calma.",
+        "pt": "Tempo livre para almoço ou para explorar o santuário com mais calma.",
         "en": "Free time for lunch or to explore the sanctuary at your own pace.",
-        "de": "Freie Zeit fuer ein Mittagessen oder um das Heiligtum in Ruhe zu erkunden."
+        "de": "Freie Zeit für ein Mittagessen oder um das Heiligtum in Ruhe zu erkunden."
       },
       "coordinates": {
         "lat": 39.6300079,
@@ -158,9 +158,9 @@
         "de": "Valinhos"
       },
       "description": {
-        "pt": "Valinhos e um dos locais onde ocorreram aparicoes adicionais em 1917. A area mantem ainda hoje um ambiente tranquilo e espiritual.",
+        "pt": "Valinhos é um dos locais onde ocorreram aparições adicionais em 1917. A área mantém ainda hoje um ambiente tranquilo e espiritual.",
         "en": "Valinhos is one of the locations where additional apparitions took place in 1917. The area still keeps a calm and spiritual atmosphere today.",
-        "de": "Valinhos ist einer der Orte, an denen 1917 zusaetzliche Erscheinungen stattfanden. Die Gegend bewahrt bis heute eine ruhige und spirituelle Atmosphaere."
+        "de": "Valinhos ist einer der Orte, an denen 1917 zusätzliche Erscheinungen stattfanden. Die Gegend bewahrt bis heute eine ruhige und spirituelle Atmosphäre."
       },
       "coordinates": {
         "lat": 39.6185928,
@@ -174,12 +174,12 @@
       "title": {
         "pt": "Casa dos Pastorinhos (Aljustrel)",
         "en": "Shepherds' Houses (Aljustrel)",
-        "de": "Hirtenhaeuser (Aljustrel)"
+        "de": "Hirtenhäuser (Aljustrel)"
       },
       "description": {
-        "pt": "Na pequena aldeia de Aljustrel encontram-se as casas onde viveram Lucia, Jacinta e Francisco. Estas casas preservam o ambiente simples da vida rural portuguesa do inicio do seculo XX.",
+        "pt": "Na pequena aldeia de Aljustrel encontram-se as casas onde viveram Lúcia, Jacinta e Francisco. Estas casas preservam o ambiente simples da vida rural portuguesa do início do século XX.",
         "en": "In the small village of Aljustrel, you can visit the houses where Lucia, Jacinta and Francisco lived. These homes preserve the simple atmosphere of early 20th-century Portuguese rural life.",
-        "de": "Im kleinen Dorf Aljustrel befinden sich die Haeuser, in denen Lucia, Jacinta und Francisco lebten. Diese Hauser bewahren die schlichte Atmosphaere des portugiesischen Landlebens zu Beginn des 20. Jahrhunderts."
+        "de": "Im kleinen Dorf Aljustrel befinden sich die Häuser, in denen Lucia, Jacinta und Francisco lebten. Diese Häuser bewahren die schlichte Atmosphäre des portugiesischen Landlebens zu Beginn des 20. Jahrhunderts."
       },
       "coordinates": {
         "lat": 39.6157354,
@@ -195,9 +195,9 @@
         "de": "Loja do Sino"
       },
       "description": {
-        "pt": "Paragem numa loja tradicional de artigos religiosos, onde e possivel encontrar lembrancas e objetos ligados a devocao de Fatima.",
+        "pt": "Paragem numa loja tradicional de artigos religiosos, onde é possível encontrar lembranças e objetos ligados à devoção de Fátima.",
         "en": "Stop at a traditional religious goods store, where you can find souvenirs and devotional items connected to Fatima.",
-        "de": "Stopp in einem traditionellen Geschaeft fuer religioese Artikel, in dem Sie Souvenirs und Andachtsgegenstaende im Zusammenhang mit Fatima finden koennen."
+        "de": "Stopp in einem traditionellen Geschäft für religiöse Artikel, in dem Sie Souvenirs und Andachtsgegenstände im Zusammenhang mit Fatima finden können."
       },
       "coordinates": {
         "lat": 39.6300079,
@@ -211,12 +211,12 @@
       "title": {
         "pt": "Regresso a Lisboa",
         "en": "Return to Lisbon",
-        "de": "Rueckkehr nach Lissabon"
+        "de": "Rückkehr nach Lissabon"
       },
       "description": {
         "pt": "Regresso a Lisboa com chegada aproximada ao final da tarde.",
         "en": "Return to Lisbon with expected arrival in the late afternoon.",
-        "de": "Rueckkehr nach Lissabon mit voraussichtlicher Ankunft am spaeten Nachmittag."
+        "de": "Rückkehr nach Lissabon mit voraussichtlicher Ankunft am späten Nachmittag."
       },
       "coordinates": {
         "lat": 38.7169,

@@ -1,0 +1,79 @@
+---
+import type { Lang } from "../i18n/index";
+import { useTranslations } from "../i18n/index";
+import Dialog from "./Dialog.astro";
+import Field from "./Field.astro";
+
+interface Props {
+  lang: Lang;
+  /** Titles of the tours to choose from. With one title there is no choice. */
+  tours: string[];
+}
+
+const { lang, tours } = Astro.props;
+const { booking: tr, contact } = useTranslations(lang);
+const form = "booking";
+---
+
+<Dialog
+  id="booking-dialog"
+  title={tours.length === 1 ? `${tr.title}: ${tours[0]}` : tr.title}
+  endpoint="/api/tour-booking"
+  submitLabel={tr.submit}
+  cancelLabel={tr.cancel}
+  closeLabel={tr.close}
+  successMessage={tr.success}
+  errorMessage={tr.error}
+>
+  {
+    tours.length === 1 ? (
+      <input type="hidden" name="tour" value={tours[0]} />
+    ) : (
+      <Field {form} name="tour" label={contact.tour} wide>
+        {tours.map((tour) => (
+          <option>{tour}</option>
+        ))}
+      </Field>
+    )
+  }
+  <Field
+    {form}
+    name="name"
+    label={`${tr.name} ${tr.requiredMark}`}
+    autocomplete="name"
+    required
+    wide
+    requiredError={`${tr.name} ${tr.required}`}
+  />
+  <Field
+    {form}
+    name="email"
+    type="email"
+    label={`${tr.email} ${tr.requiredMark}`}
+    autocomplete="email"
+    required
+    requiredError={`${tr.email} ${tr.required}`}
+    invalidError={tr.emailInvalid}
+  />
+  <Field
+    {form}
+    name="phone"
+    type="tel"
+    label={tr.phone}
+    autocomplete="tel"
+    invalidError={`${tr.phone} ${tr.invalid}`}
+  />
+  <Field {form} name="date" type="date" label={tr.date} />
+  <Field
+    {form}
+    name="guests"
+    type="number"
+    label={tr.guests}
+    min="1"
+    max="20"
+    value="1"
+    required
+    requiredError={`${tr.guests} ${tr.required}`}
+  />
+  <Field {form} name="notes" label={tr.notes} multiline wide />
+</Dialog>

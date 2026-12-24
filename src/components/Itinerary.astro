@@ -1,0 +1,150 @@
+---
+import "../styles/leaflet.css";
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import type { Lang } from "../i18n/index";
+import { t, useTranslations } from "../i18n/index";
+
+interface Props {
+  steps: CollectionEntry<"tours">["data"]["steps"];
+  lang: Lang;
+}
+
+const { steps, lang } = Astro.props;
+const { tours: tr } = useTranslations(lang);
+
+function formatTime(hours: number): string {
+  const minutes = Math.round((hours % 1) * 60);
+  return `${String(Math.floor(hours)).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+}
+---
+
+<div class="itinerary">
+  <div
+    class="map"
+    data-map
+    data-jump={tr.jumpStep}
+    data-steps={JSON.stringify(steps.map((step) => step.coordinates))}
+  >
+  </div>
+  <ol>
+    {
+      steps.map((step, i) => (
+        <li id={`step-${i + 1}`} tabindex="-1">
+          <span class="number" aria-hidden="true">
+            {i + 1}
+          </span>
+          <div>
+            <time>{formatTime(step.time)}</time>
+            <h3>{t(step.title, lang)}</h3>
+            <p>{t(step.description, lang)}</p>
+            {step.img && (
+              <figure>
+                <Image
+                  src={step.img}
+                  alt=""
+                  widths={[400, 800]}
+                  sizes="(min-width: 900px) 480px, 90vw"
+                />
+                {step.imgAttribution && (
+                  <figcaption set:html={step.imgAttribution} />
+                )}
+              </figure>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  import "../scripts/map";
+</script>
+
+<style>
+  .itinerary {
+    display: grid;
+    gap: var(--space-8) var(--space-12);
+  }
+  .map {
+    height: 20rem;
+    border: 3px dashed var(--thread);
+    border-radius: var(--radius);
+    background: #dfe9ee;
+    /* Keeps the layers of the map below the menu */
+    isolation: isolate;
+  }
+  @media (min-width: 900px) {
+    .itinerary {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+    .map {
+      order: 2;
+      position: sticky;
+      top: 6rem;
+      height: calc(100svh - 13rem);
+    }
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: var(--space-4);
+    padding-bottom: var(--space-12);
+  }
+  /* The thread from stop to stop */
+  li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset: 2.5rem auto 0 calc(1.25rem - 2px);
+    border-left: 4px dashed var(--thread);
+  }
+  .number {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-weight: 700;
+  }
+  time {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+  figure {
+    margin-top: var(--space-4);
+  }
+  figure :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  figcaption {
+    margin-top: var(--space-1);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .map :global(.stop) {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+    background: var(--blue);
+    color: var(--white);
+    font: 700 0.9375rem/1 var(--font-sans);
+  }
+  .map :global(.stop.active) {
+    background: var(--red);
+  }
+</style>

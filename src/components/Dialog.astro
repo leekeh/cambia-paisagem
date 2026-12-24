@@ -1,0 +1,95 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  endpoint: string;
+  submitLabel: string;
+  cancelLabel: string;
+  closeLabel: string;
+  successMessage: string;
+  errorMessage: string;
+}
+
+const {
+  id,
+  title,
+  endpoint,
+  submitLabel,
+  cancelLabel,
+  closeLabel,
+  successMessage,
+  errorMessage,
+} = Astro.props;
+---
+
+<dialog id={id} aria-labelledby={`${id}-title`} class="cloth-white">
+  <div class="dialog__body">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <form method="post" data-endpoint={endpoint}>
+      <div class="form-grid"><slot /></div>
+      <p class="form-error" role="alert" data-error hidden>{errorMessage}</p>
+      <div class="dialog__actions">
+        <button type="button" class="btn btn-outline" data-close>
+          {cancelLabel}
+        </button>
+        <button type="submit" class="btn">{submitLabel}</button>
+      </div>
+    </form>
+    <div data-success tabindex="-1" hidden>
+      <p class="dialog__success">{successMessage}</p>
+      <button type="button" class="btn" data-close>{closeLabel}</button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    position: fixed;
+    margin: auto;
+    width: min(44rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    border: 0;
+    border-radius: var(--radius);
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: rgb(42 10 16 / 0.7);
+  }
+  .dialog__body {
+    margin: var(--space-2);
+    padding: var(--space-6);
+    border: var(--stitch) var(--thread);
+  }
+  h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-6);
+  }
+  [data-error] {
+    margin-top: var(--space-4);
+  }
+  .dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .dialog__success {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-6);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] {
+      animation: rise 350ms var(--ease-out);
+    }
+  }
+  @keyframes rise {
+    from {
+      clip-path: inset(0 0 100%);
+      translate: 0 1.5rem;
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>

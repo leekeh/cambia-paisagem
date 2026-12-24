@@ -4,16 +4,16 @@ export const pt = {
     reviews: "Comentários",
     contact: "Contactos",
     language: "Idioma",
+    transfers: "Transfers",
   },
   hero: {
     tagline: "Portugal à sua medida",
-    cta: "Tours",
+    subtitle: "Tours privados para grupos, em Lisboa e arredores",
+    ask: "Pedir ao Nuno",
   },
   home: {
-    featuredTitle: "Mais Solicitados",
     reviewsTitle: "Comentários dos Clientes",
     contactTitle: "Contactos",
-    servicesTitle: "Serviços",
     privateTaxiTitle: "Serviços de Táxi Privado",
     privateTaxiDescription:
       "Oferecemos serviços fiáveis de táxi privado para todos os tipos de viagens locais e de longa distância. Quer necessite de uma transferência rápida na cidade ou de um trajeto confortável para outro destino, garantimos um serviço seguro, pontual e profissional adaptado às suas necessidades.",
@@ -24,30 +24,30 @@ export const pt = {
       "Proporcionamos transferências confortáveis e fiáveis entre o Aeroporto de Lisboa ou terminais de cruzeiro e o seu hotel, bem como viagens de regresso na direção oposta. Desfrute de uma chegada ou partida tranquila e sem stress com um motorista profissional, serviço pontual e assistência com a sua bagagem.",
     airportTransferNote:
       "Disponível mediante procura, com horários flexíveis para se adequarem aos seus voos ou cruzeiros.",
-    viewMore: "Ver Mais",
     sendMessage: "Enviar Mensagem",
     allReviews: "Ver Todos os Comentários",
     allTours: "Ver Todos os Tours",
-    bookNow: "Reservar Agora",
-    messageNow: "Enviar Mensagem",
+    featuredTitle: "Tours em Destaque",
+    transferTitle: "Precisa de transporte?",
+    nunoTitle: "Conheça o Nuno",
+    nunoText:
+      "O Nuno responde pessoalmente a cada pedido e adapta o tour ao seu grupo. Quer uma paragem extra? Basta pedir.",
+    // PLACEHOLDER: remove when the photo and text of Nuno are ready
+    nunoPhotoPlaceholder: "Fotografia do Nuno em breve",
+    nunoBioPlaceholder: "Em breve: algumas palavras do Nuno.",
+    getYourGuideTitle: "O Nuno também está no GetYourGuide",
+    getYourGuideLink: "Ver a página no GetYourGuide",
   },
   tours: {
     pageTitle: "Os Nossos Tours",
     sortLabel: "Ordenar por",
     sortPrice: "Preço",
     sortDuration: "Duração",
-    filterDurationMax: "Duração máxima",
-    filterDurationMin: "Duração mínima",
     from: "Desde",
-    book: "Reservar",
     highlights: "Destaques",
     itinerary: "Itinerário de exemplo",
     duration: "Duração",
     price: "Preço",
-    all: "Todos",
-    noResults: "Nenhum tour encontrado.",
-    nextStep: "Próximo Passo",
-    prevStep: "Passo Anterior",
     jumpStep: "Ir para o passo %step%",
     sharedConditionsTitle: "Termos e Condições",
     sharedConditionsIntro:
@@ -62,12 +62,13 @@ export const pt = {
     sharedConditionsTransfers:
       "Transfers disponíveis separadamente, como serviço adicional.",
     sharedConditionsTransfersLink: "Reservar transfer",
-    whatsappCTA: "Enviar Mensagem no WhatsApp",
     whatsappMessage: "Olá, estou interessado no tour {tour}.",
+    all: "Todos",
+    halfDay: "Até 5 horas",
+    fullDay: "Dia inteiro",
   },
   reviews: {
     pageTitle: "Comentários dos Clientes",
-    backHome: "Voltar ao início",
     originalLanguage: "Traduzido de %language%",
   },
   booking: {
@@ -104,7 +105,6 @@ export const pt = {
     requiredMark: "(obrigatório)",
     emailInvalid: "Formato de email inválido",
     phoneInvalid: "Formato de telefone inválido",
-    timeInvalid: "Formato de hora inválido (24h)",
     pickupPlaceholder: "ex. Aeroporto de Lisboa",
     dropoffPlaceholder: "ex. Seu hotel",
     submit: "Enviar Pedido",
@@ -115,12 +115,7 @@ export const pt = {
     privateTaxiWhatsapp: "Estou interessado nos seus serviços de táxi privado.",
     airportTransferWhatsapp:
       "Estou interessado nos seus serviços de transfer para aeroporto/terminal de cruzeiro.",
-    privateTaxiModalTitle: "Reservar Táxi Privado",
-    airportTransferModalTitle: "Reservar Transfer Aeroporto/Cruzeiro",
-    privateTaxiPickupPlaceholder: "ex. Hotel em Lisboa",
-    privateTaxiDropoffPlaceholder: "ex. Cascais ou outro destino",
-    airportTransferPickupPlaceholder: "ex. Aeroporto de Lisboa",
-    airportTransferDropoffPlaceholder: "ex. Seu hotel ou terminal de cruzeiro",
+    service: "Serviço",
   },
   contact: {
     pageTitle: "Contactos",
@@ -146,17 +141,22 @@ export const pt = {
     siteName: "Cambia Paisagem",
     description:
       "Tours privados em Lisboa e Portugal. Descubra Portugal à sua medida.",
+    rights: "Todos os direitos reservados.",
   },
   errors: {
     notFoundTitle: "Página não encontrada",
-    notFoundMessage: "Oeps, a página que você está a procura não existe.",
+    notFoundMessage: "Lamentamos, mas a página que procura não existe.",
     serverErrorTitle: "Erro no Servidor",
     serverErrorMessage:
-      "Oeps, ocorreu um erro no nosso lado. Por favor, tente novamente mais tarde.",
+      "Lamentamos, ocorreu um erro no nosso lado. Por favor, tente novamente mais tarde.",
   },
   a11y: {
     toggleNavigation: "Alternar menu de navegação",
     starRating: "%rating% de 5 estrelas",
+    playSong: "Ouvir a nossa música",
+    pauseSong: "Parar a música",
+    playVideo: "Reproduzir vídeo",
+    pauseVideo: "Pausar vídeo",
   },
 };
 

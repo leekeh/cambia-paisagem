@@ -1,6 +1,6 @@
 import type { Lang } from "./i18n";
 
-export function durationFormat(
+function durationFormat(
   hours?: number,
   lang?: Lang,
   style: "short" | "long" = "short",
@@ -14,7 +14,7 @@ export function durationFormat(
         style: style,
       })
         .format({ hours: hoursRounded })
-        .replace(`${hoursRounded}`, `${hours}`);
+        .replace(`${hoursRounded}`, hours.toLocaleString(lang));
     } catch (e) {
       console.warn(
         "Error using Intl.DurationFormat, falling back to manual format",
@@ -37,4 +37,12 @@ export function formatDurationRange(
       : `${min}–${durationFormat(max, lang)}`;
   }
   return durationFormat(duration, lang);
+}
+
+export function formatPrice(price: number, lang: Lang): string {
+  return new Intl.NumberFormat(lang === "pt" ? "pt-PT" : lang, {
+    style: "currency",
+    currency: "EUR",
+    trailingZeroDisplay: "stripIfInteger",
+  }).format(price);
 }

@@ -1,17 +1,28 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import TourCard from "../../components/TourCard.astro";
+import BookingDialog from "../../components/BookingDialog.astro";
+import Field from "../../components/Field.astro";
+import Frame from "../../components/Frame.astro";
+import GetYourGuide from "../../components/GetYourGuide.astro";
+import HeroVideo from "../../components/HeroVideo.astro";
+import Motif from "../../components/Motif.astro";
 import ReviewCard from "../../components/ReviewCard.astro";
+import Thread from "../../components/Thread.astro";
+import TourCard from "../../components/TourCard.astro";
+import TransferDialog from "../../components/TransferDialog.astro";
 import { getCollection } from "astro:content";
-import { useTranslations, languages } from "../../i18n/index";
+import { useTranslations, languages, t as translate } from "../../i18n/index";
 import type { Lang } from "../../i18n/index";
-import { Image, getImage } from "astro:assets";
+import { getImage } from "astro:assets";
 import heroImg from "../../assets/images/hero_sintra.webp";
-import { MailIcon, PhoneIcon } from "../../icons";
+import { MailIcon, PhoneIcon, WhatsappIcon } from "../../icons";
 import { buildOrganizationSchema } from "../../lib/schemas";
-import { emailAddress, phoneNumber } from "../../config";
-import { WhatsappIcon } from "../../icons";
-import TransferBookingModal from "../../components/TransferBookingModal";
+import {
+  emailAddress,
+  featuredTourSlugs,
+  phoneNumber,
+  whatsappUrl,
+} from "../../config";
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -21,11 +32,33 @@ const { lang } = Astro.params as { lang: Lang };
 const t = useTranslations(lang);
 
 const allTours = await getCollection("tours");
+const featuredTours = featuredTourSlugs.map((slug) => {
+  const tour = allTours.find(({ data }) => data.slug === slug);
+  if (!tour) throw new Error(`featuredTourSlugs: there is no tour "${slug}"`);
+  return tour;
+});
+// The featured tours come first in the list to choose from
+const tourTitles = [...new Set([...featuredTours, ...allTours])].map((tour) =>
+  translate(tour.data.title, lang),
+);
+
 const allReviews = await getCollection("reviews");
-// Show up to 3 featured reviews
 const featuredReviews = allReviews.slice(0, 3);
-// Show up to 3 featured tours
-const featuredTours = allTours.slice(0, 3);
+
+const services = [
+  {
+    title: t.home.airportTransferTitle,
+    description: t.home.airportTransferDescription,
+    note: t.home.airportTransferNote,
+    whatsapp: t.transfer.airportTransferWhatsapp,
+  },
+  {
+    title: t.home.privateTaxiTitle,
+    description: t.home.privateTaxiDescription,
+    note: t.home.privateTaxiNote,
+    whatsapp: t.transfer.privateTaxiWhatsapp,
+  },
+];
 
 // ── SEO ──────────────────────────────────────────────────────────
 const ogHeroImg = await getImage({ src: heroImg, width: 1200, height: 630 });
@@ -42,405 +75,453 @@ const organizationSchema = buildOrganizationSchema({
 
 <BaseLayout lang={lang} image={ogImageUrl} structuredData={organizationSchema}>
   <!-- Hero -->
-  <section class="hero">
-    <Image
-      src={heroImg}
-      alt="Lisboa"
-      class="hero__img"
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <div class="hero__content">
-      <h1 class="hero__title">CambiaPaisagem</h1>
-      <p class="hero__tagline">{t.hero.tagline}</p>
-      <a href={`/${lang}/tours`} class="btn hero__cta">{t.hero.cta}</a>
+  <section class="cloth-red hero">
+    <h1>{t.hero.tagline}</h1>
+    <p class="hero__subtitle">{t.hero.subtitle}</p>
+    <div class="hero__stage">
+      <div class="hero__motifs">
+        <Motif name="flower" />
+        <Motif name="bird" />
+        <Motif name="flower" />
+      </div>
+      <div class="hero__frame"><Frame><HeroVideo lang={lang} /></Frame></div>
+      <div class="hero__motifs hero__motifs--right">
+        <Motif name="flower" />
+        <Motif name="bird" />
+        <Motif name="flower" />
+      </div>
+      <form class="label hero__form" data-continue-in="booking-dialog">
+        <Field form="hero" name="tour" label={t.contact.tour}>
+          {tourTitles.map((title) => <option>{title}</option>)}
+        </Field>
+        <Field form="hero" name="date" type="date" label={t.booking.date} />
+        <Field
+          form="hero"
+          name="guests"
+          type="number"
+          min="1"
+          max="20"
+          label={t.booking.guests}
+        />
+        <button type="submit" class="btn">{t.hero.ask}</button>
+      </form>
     </div>
   </section>
 
-  <!-- Featured Tours -->
-  <section class="section" id="tours">
+  <!-- Transfers & taxi -->
+  <section class="cloth-yellow section transfer" id="transfer">
+    <Thread />
     <div class="container">
-      <h2 class="section-title">{t.home.featuredTitle}</h2>
-      <div class="tours-grid">
-        {featuredTours.map((tour) => <TourCard tour={tour} lang={lang} />)}
+      <div class="transfer__top">
+        <h2>{t.home.transferTitle}</h2>
+        <Motif name="bus" class="transfer__bus" />
+      </div>
+      <form class="transfer__form" data-continue-in="transfer-dialog">
+        <Field form="ride" name="type" label={t.transfer.service}>
+          <option value="airport-cruise-transfer"
+            >{t.home.airportTransferTitle}</option
+          >
+          <option value="private-taxi">{t.home.privateTaxiTitle}</option>
+        </Field>
+        <Field
+          form="ride"
+          name="pickup"
+          label={t.transfer.pickup}
+          placeholder={t.transfer.pickupPlaceholder}
+        />
+        <Field
+          form="ride"
+          name="dropoff"
+          label={t.transfer.dropoff}
+          placeholder={t.transfer.dropoffPlaceholder}
+        />
+        <button type="submit" class="btn">{t.transfer.cta}</button>
+      </form>
+      <div class="transfer__services">
+        {
+          services.map((service) => (
+            <div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <p>{service.note}</p>
+              <a
+                href={whatsappUrl(service.whatsapp)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                <WhatsappIcon />
+                {t.contact.whatsapp}
+              </a>
+            </div>
+          ))
+        }
       </div>
     </div>
-    <div style="text-align: center; margin-top: 2rem;">
-      <a href={`/${lang}/tours`} class="btn btn-outline">{t.home.allTours}</a>
+  </section>
+
+  <!-- Nuno -->
+  <section class="cloth-white section" id="nuno">
+    <Thread />
+    <div class="container nuno">
+      <!-- PLACEHOLDER: replace this block with <Frame><Image src={...} alt="Nuno" /></Frame> -->
+      <div class="nuno__portrait">
+        <Frame>
+          <div class="nuno__placeholder">
+            <Motif name="heart" />
+            <p>{t.home.nunoPhotoPlaceholder}</p>
+          </div>
+        </Frame>
+      </div>
+      <div class="nuno__text">
+        <h2>{t.home.nunoTitle}</h2>
+        <p>{t.home.nunoText}</p>
+        <p class="nuno__bio">{t.home.nunoBioPlaceholder}</p>
+        <button type="button" class="btn" data-open="booking-dialog">
+          {t.hero.ask}
+        </button>
+      </div>
     </div>
   </section>
-  <!-- view all -->
+
+  <!-- Featured tours -->
+  <section class="cloth-blue section" id="tours">
+    <Thread />
+    <div class="container">
+      <h2 class="section-title">{t.home.featuredTitle}</h2>
+      <div class="tours">
+        {
+          featuredTours.map((tour, i) => (
+            <TourCard
+              tour={tour}
+              lang={lang}
+              sizes={`(min-width: 800px) ${i ? 480 : 700}px, 100vw`}
+            />
+          ))
+        }
+      </div>
+      <a href={`/${lang}/tours`} class="btn">{t.home.allTours}</a>
+    </div>
+  </section>
 
   <!-- Reviews -->
-  <section
-    class="section"
-    id="reviews"
-    style="background: var(--color-surface);"
-  >
+  <section class="cloth-white section" id="reviews">
+    <Thread />
     <div class="container">
       <h2 class="section-title">{t.home.reviewsTitle}</h2>
-      <div class="reviews-grid">
+      <div class="reviews">
         {
           featuredReviews.map((review) => (
             <ReviewCard review={review} lang={lang} />
           ))
         }
       </div>
-      <div style="text-align: center; margin-top: 2rem;">
-        <a href={`/${lang}/reviews`} class="btn btn-outline"
-          >{t.home.allReviews}</a
-        >
-      </div>
-    </div>
-  </section>
-
-  <!-- Services: Transfers & Taxi -->
-  <section class="section" id="transfer">
-    <div class="container">
-      <h2 class="section-title">{t.home.servicesTitle}</h2>
-      <div class="services-grid">
-        <!-- Private Taxi Card -->
-        <div class="service-card">
-          <h3 class="service-card__title">{t.home.privateTaxiTitle}</h3>
-          <p class="service-card__description">
-            {t.home.privateTaxiDescription}
-          </p>
-          <p class="service-card__note">{t.home.privateTaxiNote}</p>
-          <div class="service-card__cta">
-            <TransferBookingModal
-              client:load
-              lang={lang}
-              ctaLabel={t.home.bookNow}
-              transferType="private-taxi"
-              modalTitle={t.transfer.privateTaxiModalTitle}
-              pickupPlaceholder={t.transfer.privateTaxiPickupPlaceholder}
-              dropoffPlaceholder={t.transfer.privateTaxiDropoffPlaceholder}
-              translations={{ transfer: t.transfer }}
-            />
-            <a
-              href={`https://wa.me/${phoneNumber.replaceAll(" ", "").replaceAll("+", "")}?text=${encodeURIComponent(t.transfer.privateTaxiWhatsapp)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline"
-            >
-              <WhatsappIcon />
-              {t.home.messageNow}
-            </a>
-          </div>
-        </div>
-
-        <!-- Airport & Cruise Transfer Card -->
-        <div class="service-card">
-          <h3 class="service-card__title">{t.home.airportTransferTitle}</h3>
-          <p class="service-card__description">
-            {t.home.airportTransferDescription}
-          </p>
-          <p class="service-card__note">{t.home.airportTransferNote}</p>
-          <div class="service-card__cta">
-            <TransferBookingModal
-              client:load
-              lang={lang}
-              ctaLabel={t.home.bookNow}
-              transferType="airport-cruise-transfer"
-              modalTitle={t.transfer.airportTransferModalTitle}
-              pickupPlaceholder={t.transfer.airportTransferPickupPlaceholder}
-              dropoffPlaceholder={t.transfer.airportTransferDropoffPlaceholder}
-              translations={{ transfer: t.transfer }}
-            />
-            <a
-              href={`https://wa.me/${phoneNumber.replaceAll(" ", "").replaceAll("+", "")}?text=${encodeURIComponent(t.transfer.airportTransferWhatsapp)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline"
-            >
-              <WhatsappIcon />
-              {t.home.messageNow}
-            </a>
-          </div>
-        </div>
-      </div>
+      <a href={`/${lang}/reviews`} class="btn btn-outline">
+        {t.home.allReviews}
+      </a>
+      <GetYourGuide lang={lang} />
     </div>
   </section>
 
   <!-- Contact -->
-  <section class="section" id="contact">
-    <div class="container">
-      <h2 class="section-title">{t.home.contactTitle}</h2>
-      <address class="contact-info">
-        <a href={`tel:${phoneNumber}`} class="contact-info__item">
-          <PhoneIcon />
-          {phoneNumber}
-        </a>
-        <a href={`mailto:${emailAddress}`} class="contact-info__item">
-          <MailIcon />
-          {emailAddress}
-        </a>
-        <a href={`/${lang}/contact`} class="contact-info__item"
-          >{t.home.sendMessage}</a
-        >
-        <a
-          href={`https://wa.me/${phoneNumber.replaceAll(" ", "").replaceAll("+", "")}`}
-          class="btn btn-primary"
-        >
-          <WhatsappIcon />
-          {t.contact.whatsapp}</a
-        >
-      </address>
+  <section class="cloth-red section contact" id="contact">
+    <Thread />
+    <div class="container contact__inner">
+      <div>
+        <h2>{t.home.contactTitle}</h2>
+        <address>
+          <a href={`tel:${phoneNumber.replaceAll(" ", "")}`}>
+            <PhoneIcon />{phoneNumber}
+          </a>
+          <a href={`mailto:${emailAddress}`}><MailIcon />{emailAddress}</a>
+        </address>
+        <div class="contact__actions">
+          <a href={whatsappUrl()} class="btn">
+            <WhatsappIcon />
+            {t.contact.whatsapp}
+          </a>
+          <a href={`/${lang}/contact`} class="btn btn-outline">
+            {t.home.sendMessage}
+          </a>
+        </div>
+      </div>
+      <Motif name="bird" class="contact__bird" />
     </div>
   </section>
+
+  <BookingDialog lang={lang} tours={tourTitles} />
+  <TransferDialog lang={lang} />
 </BaseLayout>
 
 <style>
   /* ─── Hero ─────────────────────────────────────────────────── */
   .hero {
-    position: relative;
-    height: calc(100svh - var(--nav-height));
-    min-height: 480px;
-    max-height: 720px;
+    text-align: center;
+    padding-bottom: var(--space-12);
     overflow: hidden;
   }
-
-  .hero__img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
+  h1 {
+    font-size: clamp(3.25rem, 7.9vw, 7.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    padding: var(--space-4) var(--space-4) 0.16em;
+    /* Satin stitch: threads of two whites, laid side by side */
+    background: repeating-linear-gradient(
+      102deg,
+      var(--white) 0 3px,
+      #f7ccd3 3px 4px
+    );
+    background-clip: text;
+    color: transparent;
+  }
+  .hero__subtitle {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-6);
+    padding-inline: var(--space-6);
+    text-wrap: balance;
+  }
+  .hero__stage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding-inline: var(--space-4);
+  }
+  .hero__frame {
+    --video-button-bottom: 3.5rem;
+    width: min(55rem, 100vw - 2rem);
+    aspect-ratio: 4 / 3.4;
+  }
+  .hero__frame :global(.frame) {
     height: 100%;
-    object-fit: cover;
   }
-
-  .hero__content {
-    --overlay-color: rgba(0, 0, 0, 0.4);
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #fff;
+  .hero__form {
+    position: relative;
+    display: grid;
     gap: var(--space-4);
-    background-color: var(--overlay-color);
-    /* add gradient at the bottom */
-    padding: var(--space-6);
-    margin-top: auto;
+    width: calc(100% - var(--space-4));
+    margin-top: -2.5rem;
+    text-align: left;
+  }
+  .hero__motifs {
+    display: none;
+  }
+  @media (min-width: 800px) {
+    .hero__frame {
+      aspect-ratio: auto;
+      height: clamp(20rem, 100svh - 26rem, 34rem);
+    }
+    .hero__form {
+      grid-template-columns: 1.6fr 1fr 1fr auto;
+      align-items: end;
+      width: min(60rem, 100vw - 3rem);
+      margin-top: -3rem;
+    }
+  }
+  @media (min-width: 1240px) {
+    .hero__motifs {
+      position: absolute;
+      inset-block: 0 5rem;
+      left: calc(50% - 27.5rem - 11.5rem);
+      width: 10rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero__motifs--right {
+      left: auto;
+      right: calc(50% - 27.5rem - 11.5rem);
+      scale: -1 1;
+    }
+    .hero__motifs :global(.motif:first-child) {
+      width: 9rem;
+    }
+    .hero__motifs :global(.motif:nth-child(2)) {
+      width: 11rem;
+    }
+    .hero__motifs :global(.motif:last-child) {
+      width: 6.5rem;
+    }
+    /* The stem that holds the flowers */
+    .hero__motifs::before {
+      content: "";
+      position: absolute;
+      inset-block: 3rem;
+      left: calc(50% - 3px);
+      border-left: 7px dashed var(--green);
+      filter: brightness(1.25);
+    }
+    .hero__motifs :global(.motif) {
+      position: relative;
+    }
   }
 
-  /* gradient on the top */
-  .hero__content::after {
-    --gradient-height: 50px;
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: var(--gradient-height);
-    transform: translateY(calc(-1 * var(--gradient-height)));
-    background: linear-gradient(to top, var(--overlay-color), transparent);
-    z-index: -1;
+  /* ─── Transfers ────────────────────────────────────────────── */
+  .transfer {
+    border-top: 4px dashed var(--red);
+    padding-top: var(--space-12);
   }
-
-  .hero__title {
-    font-family: var(--font-serif);
-    font-size: var(--text-6xl);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  .transfer__top {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-bottom: var(--space-6);
   }
-
-  .hero__tagline {
+  .transfer h2 {
+    font-size: var(--text-3xl);
+  }
+  .transfer :global(.transfer__bus) {
+    --motif-a: #cfe0ff;
+    width: clamp(6rem, 16vw, 12rem);
+    flex-shrink: 0;
+  }
+  .transfer__form {
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+    align-items: end;
+  }
+  .transfer__services {
+    display: grid;
+    gap: var(--space-8) var(--space-16);
+    margin-top: var(--space-16);
+  }
+  .transfer__services h3 {
     font-size: var(--text-xl);
-    font-weight: 300;
-    letter-spacing: 0.02em;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
-  }
-
-  .hero__cta {
-    margin-top: var(--space-2);
-    background: rgba(0, 0, 0, 0.65);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(4px);
-    padding: 0.75rem 2.5rem;
-    font-size: var(--text-base);
-    letter-spacing: 0.04em;
-  }
-  .hero__cta:hover {
-    background: rgba(0, 0, 0, 0.85);
-    transform: translateY(-1px);
-  }
-
-  /* ─── Grids ─────────────────────────────────────────────────── */
-  .tours-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--space-6);
-  }
-
-  .reviews-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: var(--space-6);
-  }
-
-  /* ─── Contact teaser ────────────────────────────────────────── */
-  .contact-info {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-8);
-  }
-
-  .contact-info__item {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    font-size: var(--text-base);
-  }
-
-  .transfer-box {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    align-items: center;
-    gap: var(--space-8);
-    padding: var(--space-8);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background:
-      radial-gradient(
-        circle at 15% 15%,
-        rgba(255, 255, 255, 0.8),
-        transparent 45%
-      ),
-      linear-gradient(120deg, #ece4da, #f7f3ee 45%, #e3d8cb);
-  }
-
-  .transfer-box__title {
     margin-bottom: var(--space-3);
   }
-
-  .transfer-box__description {
-    max-width: 56ch;
-    color: var(--color-text-muted);
-    font-size: var(--text-base);
+  .transfer__services p {
+    max-width: 65ch;
+    margin-bottom: var(--space-3);
   }
-
-  .transfer-box__service-note {
+  .transfer__services .btn {
     margin-top: var(--space-2);
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
+  }
+  @media (min-width: 800px) {
+    .transfer__form {
+      grid-template-columns: 1.3fr 1fr 1fr auto;
+    }
+    .transfer__services {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
-  .transfer-box__price {
-    margin-top: var(--space-2);
-    font-size: var(--text-lg);
-    color: var(--color-accent);
-  }
-
-  .transfer-box__cta {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-  }
-
-  /* ─── Services Grid ────────────────────────────────────────── */
-  .services-grid {
+  /* ─── Nuno ─────────────────────────────────────────────────── */
+  .nuno {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: var(--space-8);
-    margin-top: var(--space-8);
+    gap: var(--space-8) var(--space-16);
+    align-items: center;
   }
-
-  .service-card {
-    display: flex;
-    flex-direction: column;
+  .nuno__portrait {
+    --frame-thread: var(--red);
+    width: min(100%, 24rem);
+    aspect-ratio: 1;
+  }
+  .nuno__portrait :global(.frame) {
+    height: 100%;
+  }
+  .nuno__placeholder {
+    height: 100%;
+    display: grid;
+    place-content: center;
+    justify-items: center;
     gap: var(--space-4);
-    padding: var(--space-8);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-surface);
-    transition: all 0.3s ease;
+    padding: var(--space-6);
+    color: var(--white);
+    font-weight: 700;
+    text-align: center;
   }
-
-  .service-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  .nuno__placeholder :global(.motif) {
+    width: 11rem;
   }
-
-  .service-card__title {
-    font-family: var(--font-serif);
-    font-size: var(--text-2xl);
-    font-weight: 400;
-    color: var(--color-accent);
-    margin: 0;
+  .nuno h2 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-4);
   }
-
-  .service-card__description {
-    color: var(--color-text-muted);
+  .nuno__text p {
+    font-size: var(--text-lg);
+    max-width: 50ch;
+  }
+  .nuno__text .nuno__bio {
+    margin-block: var(--space-6);
+    padding: var(--space-4);
+    border: var(--stitch) var(--thread);
+    border-radius: var(--radius);
+    color: var(--muted);
     font-size: var(--text-base);
-    line-height: 1.6;
-    flex-grow: 1;
-    margin: 0;
+  }
+  @media (min-width: 800px) {
+    .nuno {
+      grid-template-columns: auto 1fr;
+    }
+    .nuno__portrait {
+      width: 24rem;
+    }
   }
 
-  .service-card__note {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    font-style: italic;
-    margin: 0;
+  /* ─── Tours ────────────────────────────────────────────────── */
+  .tours {
+    display: grid;
+    gap: var(--space-12) var(--space-12);
+    margin-bottom: var(--space-12);
+  }
+  @media (min-width: 800px) {
+    .tours {
+      grid-template: 1fr 1fr / 1.45fr 1fr;
+    }
+    .tours > :global(:first-child) {
+      --card-grow: 1;
+      grid-row: 1 / 3;
+    }
   }
 
-  .service-card__cta {
-    display: flex;
-    gap: var(--space-3);
-    margin-top: var(--space-4);
+  /* ─── Reviews ──────────────────────────────────────────────── */
+  .reviews {
+    display: grid;
+    gap: var(--space-12);
+    margin-bottom: var(--space-12);
+  }
+  @media (min-width: 900px) {
+    .reviews {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
-  .service-card__cta .btn {
+  /* ─── Contact ──────────────────────────────────────────────── */
+  .contact__inner {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
-    flex: 1;
-    justify-content: center;
+    justify-content: space-between;
+    gap: var(--space-8);
   }
-
-  @media (max-width: 768px) {
-    .hero__title {
-      font-size: var(--text-4xl);
-    }
-
-    .transfer-box {
-      grid-template-columns: 1fr;
-      text-align: center;
-      padding: var(--space-6);
-    }
-
-    .transfer-box__description {
-      margin-inline: auto;
-    }
-
-    .transfer-box__cta {
-      justify-content: center;
-    }
-
-    .services-grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-6);
-    }
-
-    .service-card {
-      padding: var(--space-6);
-    }
-
-    .service-card__title {
-      font-size: var(--text-xl);
-    }
-
-    .service-card:hover {
-      transform: none;
+  .contact h2 {
+    font-size: var(--text-3xl);
+  }
+  .contact address {
+    display: grid;
+    gap: var(--space-3);
+    margin-block: var(--space-6);
+    font-size: var(--text-lg);
+  }
+  .contact address a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .contact :global(.contact__bird) {
+    display: none;
+  }
+  @media (min-width: 700px) {
+    .contact :global(.contact__bird) {
+      display: block;
+      width: 24rem;
+      scale: -1 1;
     }
   }
 </style>

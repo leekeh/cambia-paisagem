@@ -35,7 +35,16 @@ Cloudflare builds and deploys automatically from GitHub. The Worker is configure
 
 ## Code guidelines 🤖
 
-Use Astro if possible to improve static rendering and performance. We use React for interactive UI, with Mantine for components. Use plain CSS for styling, using CSS modules. Use CSS variables for colors and fonts. If you are missing a variable, add it to the `:root` selector in `src/styles/global.css`. For icons, use the [Tabler Icons](https://tabler-icons.io/) library. Follow these guidelines to maintain consistency and readability in the codebase. Ensure images are optimized before pushing them to the repository, using the provided optimization script.
+Use Astro if possible to improve static rendering and performance. There is no UI framework or component library: use native HTML such as `<dialog>`, `popover` and date inputs, with small scripts in `src/scripts`. Use plain CSS in the `<style>` of each component. Use CSS variables for colors and fonts. If you are missing a variable, add it to the `:root` selector in `src/styles/global.css`. For icons, use the [Tabler Icons](https://tabler-icons.io/) library. Follow these guidelines to maintain consistency and readability in the codebase. Ensure images are optimized before pushing them to the repository, using the provided optimization script.
+
+## Home page content 🏠
+
+- **Featured tours, contact details and the GetYourGuide link:** `src/config.ts`.
+- **Theme songs:** add `en.mp3`, `pt.mp3` and `de.mp3` to `src/assets/audio`. The play button appears for each language that has a file.
+- **Hero video:** `src/assets/video`. Keep it short, silent and below 2 MB.
+- **Placeholders:** search the code for `PLACEHOLDER` to find what still needs real content.
+
+The look is described in `DESIGN.md`.
 
 ## Image optimization 📸
 

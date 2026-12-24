@@ -1,15 +1,17 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import BookingModal from "../../../components/BookingModal.tsx";
-import WhatsAppCTA from "../../../components/WhatsAppCTA.tsx";
+import BookingDialog from "../../../components/BookingDialog.astro";
+import Frame from "../../../components/Frame.astro";
+import Itinerary from "../../../components/Itinerary.astro";
 import ReviewCard from "../../../components/ReviewCard.astro";
 import { getCollection } from "astro:content";
 import { useTranslations, languages, t, tArr } from "../../../i18n/index";
 import type { Lang } from "../../../i18n/index";
 import { Image, getImage } from "astro:assets";
 import { buildProductSchema } from "../../../lib/schemas";
-import TourCarousel from "../../../components/Map";
-import { formatDurationRange } from "../../../util";
+import { WhatsappIcon } from "../../../icons";
+import { whatsappUrl } from "../../../config";
+import { formatDurationRange, formatPrice } from "../../../util";
 
 export async function getStaticPaths() {
   const allTours = await getCollection("tours");
@@ -22,7 +24,7 @@ export async function getStaticPaths() {
   );
 }
 
-const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const { lang } = Astro.params as { lang: Lang };
 const { tour } = Astro.props;
 const tr = useTranslations(lang);
 
@@ -56,12 +58,7 @@ const productSchema = buildProductSchema({
   site: Astro.site,
 });
 
-const carouselData = await Promise.all(
-  tour.data.steps.map(async (step) => ({
-    ...step,
-    image: step.img ? await getImage({ src: step.img, width: 800 }) : null,
-  })),
-);
+const whatsapp = whatsappUrl(tr.tours.whatsappMessage.replace("{tour}", title));
 ---
 
 <BaseLayout
@@ -71,268 +68,222 @@ const carouselData = await Promise.all(
   image={ogImageUrl}
   structuredData={productSchema}
 >
-  <section class="section">
-    <div class="container" style="max-width: 860px;">
-      <Image
-        src={tour.data.image}
-        alt={title}
-        class="tour-detail__hero"
-        width={860}
-        height={480}
-      />
-
-      <h1 class="tour-detail__title">
-        {title}
-      </h1>
-
-      <div class="tour-detail__meta">
-        <div class="tour-detail__meta-item">
-          <span class="tour-detail__meta-label">{tr.tours.duration}</span>
-          <span class="tour-detail__meta-value"
-            >{formatDurationRange(tour.data.duration, lang)}</span
-          >
-        </div>
-        <div class="tour-detail__meta-item">
-          <span class="tour-detail__meta-label">{tr.tours.price}</span>
-          <span class="tour-detail__meta-value"
-            >{tr.tours.from} €{tour.data.price}</span
-          >
-        </div>
+  <section class="cloth-red head">
+    <div class="container">
+      <h1>{title}</h1>
+      <div class="head__frame">
+        <Frame>
+          <Image
+            src={tour.data.image}
+            alt=""
+            widths={[640, 1024]}
+            sizes="(min-width: 1000px) 960px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </Frame>
       </div>
-
-      <p class="tour-detail__description">
-        {description}
-      </p>
-
-      <div class="tour-detail__highlights">
-        <h2 class="tour-detail__highlights-title">
-          {tr.tours.highlights}
-        </h2>
-        <ul>
-          {highlights.map((h) => <li>{h}</li>)}
-        </ul>
-      </div>
-
-      <!-- tour steps -->
-
-      <div class="tour-detail__highlights">
-        <h2 class="tour-detail__highlights-title">
-          {tr.tours.itinerary}
-        </h2>
-        <TourCarousel
-          client:only="react"
-          steps={carouselData}
-          locale={lang}
-          translations={{
-            nextStep: tr.tours.nextStep,
-            prevStep: tr.tours.prevStep,
-            jumpStep: tr.tours.jumpStep,
-          }}
-        />
-      </div>
-
-      <div class="tour-detail__book">
-        <BookingModal
-          client:load
-          tourTitle={title}
-          tourSlug={slug}
-          lang={lang}
-          translations={{
-            booking: tr.booking,
-            tours: { book: tr.tours.book },
-          }}
-        />
-        <WhatsAppCTA
-          tourTitle={title}
-          translations={{
-            whatsappCTA: tr.tours.whatsappCTA,
-            whatsappMessage: tr.tours.whatsappMessage,
-          }}
-        />
-      </div>
-
-      <div
-        class="tour-detail__conditions"
-        aria-label={tr.tours.sharedConditionsTitle}
-      >
-        <h2 class="tour-detail__conditions-title">
-          {tr.tours.sharedConditionsTitle}
-        </h2>
-        <p class="tour-detail__conditions-intro">
-          {tr.tours.sharedConditionsIntro}
-        </p>
-        <ul class="tour-detail__conditions-list">
-          <li>{tr.tours.sharedConditionsMinGuests}</li>
-          <li>{tr.tours.sharedConditionsSmallGroups}</li>
-          <li>{tr.tours.sharedConditionsExclusions}</li>
-          <li>{tr.tours.sharedConditionsGuide}</li>
-          <li>
-            {tr.tours.sharedConditionsTransfers}
-            {` `}
-            <a href={`/${lang}/#transfer`} class="tour-detail__conditions-link">
-              {tr.tours.sharedConditionsTransfersLink}
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      {
-        tourReviews.length > 0 && (
-          <div class="tour-detail__reviews">
-            <h2 class="tour-detail__reviews-title">{tr.reviews.pageTitle}</h2>
-            <div class="tour-detail__reviews-grid">
-              {tourReviews.map((review) => (
-                <ReviewCard review={review} lang={lang} />
-              ))}
-            </div>
+      <div class="label facts">
+        <dl>
+          <div>
+            <dt>{tr.tours.duration}</dt>
+            <dd>{formatDurationRange(tour.data.duration, lang)}</dd>
           </div>
-        )
-      }
+          <div>
+            <dt>{tr.tours.price}</dt>
+            <dd>{tr.tours.from} {formatPrice(tour.data.price, lang)}</dd>
+          </div>
+        </dl>
+        <button type="button" class="btn" data-open="booking-dialog">
+          {tr.hero.ask}
+        </button>
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+        >
+          <WhatsappIcon />
+          {tr.contact.whatsapp}
+        </a>
+      </div>
     </div>
   </section>
+
+  <div class="cloth-white">
+    <section class="section container intro">
+      <p class="intro__text">{description}</p>
+      <div>
+        <h2>{tr.tours.highlights}</h2>
+        <ul>
+          {highlights.map((highlight) => <li>{highlight}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">{tr.tours.itinerary}</h2>
+      <Itinerary steps={tour.data.steps} lang={lang} />
+    </section>
+
+    {
+      tourReviews.length > 0 && (
+        <section class="container section reviews">
+          <h2 class="section-title">{tr.reviews.pageTitle}</h2>
+          {tourReviews.map((review) => (
+            <ReviewCard review={review} lang={lang} />
+          ))}
+        </section>
+      )
+    }
+
+    <section class="container section conditions">
+      <h2>{tr.tours.sharedConditionsTitle}</h2>
+      <p>{tr.tours.sharedConditionsIntro}</p>
+      <ul>
+        <li>{tr.tours.sharedConditionsMinGuests}</li>
+        <li>{tr.tours.sharedConditionsSmallGroups}</li>
+        <li>{tr.tours.sharedConditionsExclusions}</li>
+        <li>{tr.tours.sharedConditionsGuide}</li>
+        <li>
+          {tr.tours.sharedConditionsTransfers}
+          <a href={`/${lang}/#transfer`}
+            >{tr.tours.sharedConditionsTransfersLink}</a
+          >
+        </li>
+      </ul>
+    </section>
+
+    <!-- Keeps the request button within reach -->
+    <div class="cloth-yellow bar">
+      <div class="container">
+        <p>
+          <strong>{title}</strong>
+          <span>{tr.tours.from} {formatPrice(tour.data.price, lang)}</span>
+        </p>
+        <button type="button" class="btn" data-open="booking-dialog">
+          {tr.hero.ask}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <BookingDialog lang={lang} tours={[title]} />
 </BaseLayout>
 
 <style>
-  .tour-detail__hero {
-    width: 100%;
-    max-height: min(480px, 50dvh);
-    object-fit: cover;
-    border-radius: var(--radius-lg);
-    margin-bottom: var(--space-8);
+  .head {
+    padding-block: var(--space-8) var(--space-12);
+    text-align: center;
   }
-
-  .tour-detail__title {
-    font-family: var(--font-serif);
+  h1 {
     font-size: var(--text-3xl);
-    line-height: 1;
-    font-weight: 400;
-    margin-bottom: var(--space-6);
+    max-width: 22ch;
+    margin: 0 auto var(--space-8);
   }
-
+  .head__frame {
+    max-width: 60rem;
+    margin-inline: auto;
+    aspect-ratio: 4 / 3.2;
+  }
   @media (min-width: 800px) {
-    .tour-detail__title {
-      font-size: var(--text-5xl);
+    .head__frame {
+      aspect-ratio: auto;
+      height: clamp(17rem, 52svh, 32rem);
     }
   }
-
-  .tour-detail__meta {
+  .head__frame :global(.frame) {
+    height: 100%;
+  }
+  .facts {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    width: fit-content;
+    max-width: 100%;
+    margin: -2.5rem auto 0;
+    text-align: left;
+  }
+  .facts dl {
     display: flex;
     gap: var(--space-8);
-    flex-wrap: wrap;
-    margin-bottom: var(--space-8);
+    margin-right: var(--space-6);
   }
-
-  .tour-detail__meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-  }
-
-  .tour-detail__meta-label {
+  dt {
     font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    color: var(--muted);
   }
-
-  .tour-detail__meta-value {
-    font-size: var(--text-xl);
-    font-weight: 600;
-    font-family: var(--font-sans);
-    color: var(--color-text);
-  }
-
-  .tour-detail__description {
+  dd {
     font-size: var(--text-lg);
-    line-height: 1.8;
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-8);
+    font-weight: 700;
+    line-height: 1.2;
   }
 
-  .tour-detail__conditions {
-    margin-top: var(--space-8);
-    margin-bottom: var(--space-8);
-    padding: var(--space-5);
-    border-radius: var(--radius-md);
+  .intro {
+    display: grid;
+    gap: var(--space-8) var(--space-16);
   }
-
-  .tour-detail__conditions-title {
-    font-family: var(--font-serif);
-    font-size: var(--text-2xl);
+  .intro__text {
+    font-size: var(--text-lg);
+    max-width: 65ch;
+    white-space: pre-line;
+  }
+  .intro h2,
+  .conditions h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-4);
+  }
+  .intro li {
+    padding-block: var(--space-2);
+    border-bottom: var(--stitch) var(--thread);
+    font-weight: 700;
+  }
+  @media (min-width: 900px) {
+    .intro {
+      grid-template-columns: 1.7fr 1fr;
+    }
+  }
+  .reviews {
+    max-width: 50rem;
+    padding-bottom: 0;
+  }
+  .conditions ul {
+    list-style: disc;
+    padding-left: 1.2rem;
+    max-width: 65ch;
+    margin-top: var(--space-3);
+  }
+  .conditions li {
     margin-bottom: var(--space-2);
   }
 
-  .tour-detail__conditions-intro {
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-3);
+  .bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 50;
+    border-top: 4px dashed var(--red);
+    padding-block: var(--space-3);
   }
-
-  .tour-detail__conditions-list {
-    margin: 0;
-    padding-left: 1.2rem;
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .tour-detail__conditions-link {
-    text-decoration: underline;
-  }
-
-  .tour-detail__highlights {
-    margin-top: var(--space-8);
-  }
-
-  .tour-detail__highlights-title {
-    font-family: var(--font-serif);
-    font-size: var(--text-3xl);
-    font-weight: 500;
-    margin-bottom: var(--space-4);
-  }
-
-  .tour-detail__highlights ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    margin-top: var(--space-4);
-  }
-
-  .tour-detail__highlights li {
+  .bar .container {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
-    font-size: var(--text-base);
-  }
-
-  .tour-detail__highlights li::before {
-    content: "✓";
-    color: var(--color-accent);
-    font-weight: 700;
-  }
-
-  .tour-detail__book {
-    margin-top: var(--space-12);
-    display: flex;
-    justify-content: center;
+    justify-content: space-between;
     gap: var(--space-4);
-    flex-wrap: wrap;
   }
-
-  .tour-detail__reviews {
-    margin-top: var(--space-16);
+  .bar p {
+    min-width: 0;
+    line-height: 1.3;
   }
-
-  .tour-detail__reviews-title {
-    font-family: var(--font-serif);
-    font-size: var(--text-2xl);
-    font-weight: 400;
-    margin-bottom: var(--space-6);
+  .bar strong,
+  .bar span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-
-  .tour-detail__reviews-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: var(--space-6);
+  .bar .btn {
+    flex-shrink: 0;
   }
 </style>

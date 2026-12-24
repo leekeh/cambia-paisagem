@@ -33,9 +33,10 @@ Cambia Paisagem offers private tours for groups in Lisbon and the surrounding re
 - Ten tours, each with a price, duration, highlights and a sample itinerary with map locations.
 - All visitor-facing content exists in Portuguese, English and German.
 - "Private tours for groups" is the confirmed description of the offer. The published terms speak of a "shared-minibus model" with a minimum of 12 participants, and smaller groups on request by quotation.
+- Open decision: whether prices are per person or per group. The site only says "From".
 - Open decision: whether to reword those "shared" terms to match "private tours for groups".
 - Entrance fees, meals and optional activities are not included. A private guide is an optional upgrade.
-- Built with Astro, React with Mantine for interactive parts, and plain CSS; hosted on Cloudflare. See README.md for code guidelines.
+- Built with Astro, native HTML, plain CSS and small scripts; hosted on Cloudflare. See README.md for code guidelines.
 
 ## Brand Commitments
 

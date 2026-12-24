@@ -1,0 +1,51 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"input">, "id"> {
+  /** Unique per form, to keep the ids on a page unique */
+  form: string;
+  name: string;
+  label: string;
+  multiline?: boolean;
+  /** Error texts. Leave out if the field cannot have the error. */
+  requiredError?: string;
+  invalidError?: string;
+  wide?: boolean;
+}
+
+const {
+  form,
+  name,
+  label,
+  multiline,
+  requiredError,
+  invalidError,
+  wide,
+  ...attributes
+} = Astro.props;
+const id = `${form}-${name}`;
+const errorId = `${id}-error`;
+---
+
+<div class:list={["field", { wide }]}>
+  <label for={id}>{label}</label>
+  {
+    Astro.slots.has("default") ? (
+      <select id={id} name={name}>
+        <slot />
+      </select>
+    ) : multiline ? (
+      <textarea id={id} name={name} rows="3" />
+    ) : (
+      <input id={id} name={name} aria-describedby={errorId} {...attributes} />
+    )
+  }
+  <p
+    class="form-error"
+    id={errorId}
+    data-required={requiredError}
+    data-invalid={invalidError}
+    hidden
+  >
+  </p>
+</div>
