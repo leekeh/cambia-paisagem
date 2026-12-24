@@ -1,0 +1,39 @@
+---
+interface Props {
+  rating: number;
+  label: string;
+}
+
+const { rating, label } = Astro.props;
+---
+
+<div class="stars" role="img" aria-label={label}>
+  {
+    [1, 2, 3, 4, 5].map((star) => (
+      <svg
+        viewBox="0 0 24 24"
+        class:list={{ empty: star > rating }}
+        aria-hidden="true"
+      >
+        <path d="M12 2.5l2.9 6.2 6.7.8-5 4.6 1.4 6.7-6-3.4-6 3.4 1.4-6.7-5-4.6 6.7-.8z" />
+      </svg>
+    ))
+  }
+</div>
+
+<style>
+  .stars {
+    display: flex;
+    gap: 2px;
+  }
+  svg {
+    width: 1.4rem;
+    fill: var(--yellow);
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+  .empty {
+    fill: none;
+  }
+</style>

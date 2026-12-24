@@ -193,7 +193,22 @@ export function parseTemplate(
   }
 
   const subject = populateTemplate(subjectMatch[1], normalizedValues).trim();
-  const text = populateTemplate(bodyLines.join("\n").trim(), normalizedValues);
+  // A line break or a "|" in a value would break the table row
+  const tableValues = Object.fromEntries(
+    Object.entries(normalizedValues).map(([key, value]) => [
+      key,
+      coerce(value).replace(/\s+/g, " ").replaceAll("|", "/"),
+    ]),
+  );
+  const text = bodyLines
+    .map((line) =>
+      populateTemplate(
+        line,
+        line.startsWith("|") ? tableValues : normalizedValues,
+      ),
+    )
+    .join("\n")
+    .trim();
   const html = markdownToHtml(text);
 
   return { subject, text, html };

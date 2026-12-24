@@ -1,8 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreDependencies": ["cloudflare"],
   "tags": ["-lintignore"],
+  "ignore": [".claude/skills/impeccable/**"],
   "workspaces": {
-    ".": {}
+    ".": {
+      "entry": ["cloudflare.config.ts"]
+    }
   }
 }

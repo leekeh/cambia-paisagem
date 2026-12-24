@@ -1,15 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/PageHead.astro";
 import { useTranslations } from "../i18n/index";
 
 const tr = useTranslations("en"); // Fallback to English for 404 page
 ---
 
 <BaseLayout lang={"en"} title={tr.errors.serverErrorTitle}>
-  <section class="section">
+  <PageHead title={tr.errors.serverErrorTitle}>
+    <p>{tr.errors.serverErrorMessage}</p>
+  </PageHead>
+  <section class="cloth-white section">
     <div class="container">
-      <h1 class="section-title">{tr.errors.serverErrorTitle}</h1>
-      <p class="section-description">{tr.errors.serverErrorMessage}</p>
+      <a href="/en/tours" class="btn">{tr.home.allTours}</a>
     </div>
   </section>
 </BaseLayout>

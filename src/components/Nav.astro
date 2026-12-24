@@ -1,7 +1,6 @@
 ---
 import type { Lang } from "../i18n/index";
 import { useTranslations, languages } from "../i18n/index";
-import NavIsland from "./NavIsland.tsx";
 
 interface Props {
   lang: Lang;
@@ -11,108 +10,233 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const currentPath = Astro.url.pathname;
 
-function getLangUrl(targetLang: Lang): string {
-  const withoutLang = currentPath.replace(new RegExp(`^/${lang}`), "") || "/";
-  return `/${targetLang}${withoutLang}`;
-}
+// Error pages have no language in their path: link to the home page from there
+const pathInLang = currentPath.startsWith(`/${lang}/`)
+  ? currentPath.slice(`/${lang}`.length)
+  : "/";
 
 const navLinks = [
   { href: `/${lang}/tours`, label: t.nav.tours },
+  { href: `/${lang}/#transfer`, label: t.nav.transfers },
   { href: `/${lang}/reviews`, label: t.nav.reviews },
   { href: `/${lang}/contact`, label: t.nav.contact },
 ];
 
-const langOptions = Object.entries(languages).map(([code, info]) => ({
-  code,
-  label: info.label,
-  flag: info.flag,
-  href: getLangUrl(code as Lang),
-}));
+// Add the song of a language as src/assets/audio/[lang].mp3
+const songs = import.meta.glob<string>("../assets/audio/*.mp3", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const song = songs[`../assets/audio/${lang}.mp3`];
 ---
 
-<nav class="nav">
+<header class="cloth-red nav">
   <div class="container nav__inner">
-    <a href={`/${lang}/`} class="nav__brand">CambiaPaisagem</a>
+    <a href={`/${lang}/`} class="nav__brand">{t.meta.siteName}</a>
 
-    <ul class="nav__links">
-      {
-        navLinks.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              aria-current={
-                currentPath.startsWith(link.href) ? "page" : undefined
-              }
-            >
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      song && (
+        <button
+          type="button"
+          class="song"
+          data-song={song}
+          data-play={t.a11y.playSong}
+          data-pause={t.a11y.pauseSong}
+          aria-label={t.a11y.playSong}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="song__note" d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+            <path class="song__pause" d="M8 5v14M16 5v14" />
+          </svg>
+          <span>{t.a11y.playSong}</span>
+        </button>
+      )
+    }
 
-    <NavIsland
-      client:load
-      links={navLinks}
-      langOptions={langOptions}
-      currentLang={lang}
-      currentPath={currentPath}
-      langLabel={t.nav.language}
-      toggleNavigationLabel={t.a11y.toggleNavigation}
-    />
+    <button
+      type="button"
+      class="nav__toggle"
+      popovertarget="menu"
+      aria-label={t.a11y.toggleNavigation}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <!-- A popover on small screens, always visible on large ones -->
+    <nav id="menu" class="cloth-red" popover>
+      <ul>
+        {
+          navLinks.map(({ href, label }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={currentPath.startsWith(href) ? "page" : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="nav__languages" aria-label={t.nav.language}>
+        {
+          Object.entries(languages).map(([code, { label }]) => (
+            <li>
+              <a
+                href={`/${code}${pathInLang}`}
+                hreflang={code}
+                lang={code}
+                aria-label={label}
+                aria-current={code === lang ? "true" : undefined}
+              >
+                {code.toUpperCase()}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
-</nav>
+</header>
 
 <style>
   .nav {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
-    height: var(--nav-height);
   }
-
   .nav__inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    height: 100%;
+    gap: var(--space-3);
+    min-height: 4.5rem;
   }
-
   .nav__brand {
-    font-family: var(--font-serif);
-    font-size: var(--text-xl);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-weight: 600;
+    margin-right: auto;
+    font: 700 1.625rem/1 var(--font-display);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    background: none;
+    border: 0;
+  }
+  .song {
+    order: 2;
+    border: var(--stitch) var(--yellow);
+    border-radius: 99px;
+    color: var(--yellow);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .song svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .song span {
+    display: none;
+  }
+  .song__pause,
+  .song[data-playing] .song__note {
+    display: none;
+  }
+  .song[data-playing] {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .song[data-playing] .song__pause {
+    display: block;
+  }
+  .nav__toggle {
+    order: 3;
+    margin-right: calc(-1 * var(--space-2));
   }
 
-  .nav__links {
+  ul {
     display: flex;
-    align-items: center;
-    gap: var(--space-8);
-    list-style: none;
+  }
+  a {
+    text-decoration: none;
+  }
+  nav a {
+    font-weight: 700;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    text-decoration: underline dashed 2px var(--yellow);
+    text-underline-offset: 0.35em;
+  }
 
-    a {
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--color-text);
-      transition: color var(--transition-base);
-
-      &:hover {
-        color: var(--color-text-muted);
-      }
-
-      &[aria-current="page"] {
-        border-bottom: 1px solid currentColor;
-      }
+  @media (max-width: 1079px) {
+    #menu {
+      position: fixed;
+      inset: 4.5rem 0 auto;
+      width: 100%;
+      border: 0;
+      border-block: 4px dashed var(--white);
+      padding: var(--space-6);
+    }
+    #menu ul {
+      flex-direction: column;
+    }
+    #menu a {
+      display: block;
+      padding-block: var(--space-2);
+      font-size: var(--text-xl);
+    }
+    #menu .nav__languages {
+      flex-direction: row;
+      gap: var(--space-6);
+      margin-top: var(--space-4);
+    }
+    #menu .nav__languages a {
+      font-size: var(--text-lg);
     }
   }
 
-  @media (max-width: 768px) {
-    .nav__links {
+  @media (min-width: 1080px) {
+    .nav__toggle {
       display: none;
+    }
+    #menu {
+      position: static;
+      display: flex;
+      gap: var(--space-8);
+      width: auto;
+      border: 0;
+      background: none;
+      overflow: visible;
+    }
+    #menu ul {
+      gap: var(--space-6);
+    }
+    #menu .nav__languages {
+      gap: var(--space-3);
+    }
+    .song {
+      padding-inline: var(--space-4);
+      margin-left: var(--space-3);
+    }
+    .song span {
+      display: inline;
     }
   }
 </style>

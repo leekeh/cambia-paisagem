@@ -1,72 +1,130 @@
-/* ─── Design Tokens ─────────────────────────────────────────── */
-/* Component styles live in their own files (.astro <style> or .module.css).
-   This file only contains: tokens, reset, and shared utility classes.       */
+/* ─── Fonts ──────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Sansita Swashed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/sansita-swashed-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4;
+}
+@font-face {
+  font-family: "Sansita Swashed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/sansita-swashed-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+/* ─── Design tokens ──────────────────────────────────────────── */
+/* Component styles live in the <style> of their own .astro file. */
 :root {
-  /* Colours */
-  --color-bg: #f7f3ee;
-  --color-bg-card: #ffffff;
-  --color-surface: #ede8e1;
-  --color-border: #d8d0c8;
-  --color-text: #1a1a1a;
-  --color-text-muted: #3f3936;
-  --color-accent: #2a2218;
-  --color-accent-inv: #f7f3ee;
-  --color-star: #f4a017;
-  --color-cta: #1a1a1a;
-  --color-cta-text: #f7f3ee;
+  /* Cloth and thread */
+  --red: #c8102e;
+  --red-deep: #9c0a22;
+  --blue: #1746a2;
+  --yellow: #ffc21a;
+  --green: #0b7a4b;
+  --white: #ffffff;
+  --ink: #2a0a10;
 
-  /* Typography */
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  /* Roles. The .cloth-* classes change these for a whole section. */
+  --ground: var(--white);
+  --text: var(--ink);
+  --muted: #6b4a50;
+  --thread: var(--red);
+  --action: var(--blue);
+  --action-text: var(--white);
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
-  --text-5xl: 3rem;
-  --text-6xl: 3.75rem;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-display: "Sansita Swashed", Georgia, serif;
 
-  /* Spacing */
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --text-3xl: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
-  --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --space-24: 6rem;
 
-  /* Layout */
   --max-width: 1200px;
-  --nav-height: 64px;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
-
-  /* Shadows */
-  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.07);
-  --shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.13);
-
-  /* Transitions */
-  --transition-base: 200ms ease;
-
-  /* Mantine global theme overrides */
-  --mantine-font-family: var(--font-sans);
-  --mantine-font-family-headings: var(--font-serif);
-  --mantine-radius-default: var(--radius-md);
-  --mantine-primary-color-filled: var(--color-cta);
-  --mantine-primary-color-filled-hover: #3a3228;
-  --mantine-primary-color-light: var(--color-surface);
-  --mantine-primary-color-light-hover: #e3dbd2;
+  --radius: 6px;
+  --stitch: 2px dashed;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ─── Reset ─────────────────────────────────────────────────── */
+/* ─── Cloths: section grounds ────────────────────────────────── */
+.cloth-red,
+.cloth-blue,
+.cloth-yellow,
+.cloth-white {
+  position: relative;
+  background-color: var(--ground);
+  color: var(--text);
+}
+/* The weave of the cloth */
+.cloth-red,
+.cloth-blue,
+.cloth-yellow {
+  background-image:
+    repeating-linear-gradient(0deg, #0000 0 3px, #0000000d 3px 4px),
+    repeating-linear-gradient(90deg, #0000 0 3px, #0000000d 3px 4px);
+}
+.cloth-white {
+  --ground: var(--white);
+  --text: var(--ink);
+  --muted: #6b4a50;
+  --thread: var(--red);
+  --action: var(--blue);
+  --action-text: var(--white);
+}
+.cloth-red {
+  --ground: var(--red);
+  --text: var(--white);
+  --muted: #ffe3e7;
+  --thread: var(--yellow);
+  --action: var(--yellow);
+  --action-text: var(--ink);
+}
+.cloth-blue {
+  --ground: var(--blue);
+  --text: var(--white);
+  --muted: #dde7fb;
+  --thread: var(--yellow);
+  --action: var(--yellow);
+  --action-text: var(--ink);
+}
+.cloth-yellow {
+  --ground: var(--yellow);
+  --text: var(--ink);
+  --muted: #4d2a1c;
+  --thread: var(--red);
+  --action: var(--red);
+  --action-text: var(--white);
+}
+
+/* ─── Reset ──────────────────────────────────────────────────── */
 *,
 *::before,
 *::after {
@@ -77,106 +135,282 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  accent-color: var(--blue);
 }
 
 body {
-  font-family: var(--font-sans);
-  background: var(--color-bg);
-  color: var(--color-text);
-  line-height: 1.6;
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+  background: var(--white);
+  color: var(--ink);
   min-height: 100vh;
 }
 
-img {
+img,
+svg,
+video {
   display: block;
   max-width: 100%;
 }
 
+img {
+  height: auto;
+}
+
 a {
   color: inherit;
-  text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
 button {
   cursor: pointer;
-  font-family: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
 }
 
 address {
   font-style: normal;
 }
 
-/* ─── Utilities ──────────────────────────────────────────────── */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--thread);
+  outline-offset: 3px;
+}
+
+/* ─── Shared layout ──────────────────────────────────────────── */
 .container {
   width: 100%;
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width) + 2 * var(--space-6));
   margin-inline: auto;
   padding-inline: var(--space-6);
 }
 
 .section {
-  padding-block: var(--space-16);
+  padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
 }
 
 .section-title {
-  font-size: var(--text-3xl);
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-size: var(--text-2xl);
   margin-bottom: var(--space-8);
 }
 
+.measure {
+  max-width: 65ch;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A white label sewn onto the cloth */
+.label {
+  --ground: var(--white);
+  --text: var(--ink);
+  --muted: #6b4a50;
+  --thread: var(--blue);
+  --action: var(--blue);
+  --action-text: var(--white);
+  background: var(--ground);
+  color: var(--text);
+  border-radius: var(--radius);
+  outline: var(--stitch) var(--thread);
+  outline-offset: -8px;
+  padding: var(--space-6);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────── */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0.6rem 1.6rem;
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  min-height: 3rem;
+  padding: 0.6rem 1.35rem;
+  border: 2px solid var(--action);
+  border-radius: var(--radius);
+  background: var(--action);
+  color: var(--action-text);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
   transition:
-    background var(--transition-base),
-    color var(--transition-base),
-    transform var(--transition-base);
-  border: none;
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
 }
-
-.btn-primary {
-  background: var(--color-cta);
-  color: var(--color-cta-text);
+.btn:hover {
+  background: color-mix(in oklab, var(--action) 85%, black);
 }
-.btn-primary:hover {
-  background: #3a3228;
-  transform: translateY(-1px);
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }
-
 .btn-outline {
   background: transparent;
-  color: var(--color-text);
-  border: 1.5px solid var(--color-border);
+  border: var(--stitch) currentColor;
+  color: var(--text);
 }
 .btn-outline:hover {
-  background: var(--color-surface);
+  background: color-mix(in oklab, var(--ground) 88%, black);
 }
 
-.btn-spinner {
-  width: 0.9rem;
-  height: 0.9rem;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 999px;
-  animation: btn-spin 0.7s linear infinite;
+/* ─── Forms ──────────────────────────────────────────────────── */
+.form-grid {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
 }
-
-@keyframes btn-spin {
-  to {
-    transform: rotate(360deg);
+@media (min-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-grid > .wide {
+    grid-column: 1 / -1;
   }
 }
 
-/* ─── Responsive ─────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .section {
-    padding-block: var(--space-10);
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.field label {
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+.field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2) 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--thread);
+  border-radius: 0;
+  caret-color: var(--thread);
+}
+/* Browsers size and decorate these differently: draw them ourselves */
+.field :is(input, select) {
+  appearance: none;
+  height: 3rem;
+}
+.field input[type="number"] {
+  appearance: textfield;
+}
+.field ::-webkit-inner-spin-button {
+  appearance: none;
+}
+.field select {
+  padding-right: 1.75rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a0a10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right center / 1.25rem;
+  text-overflow: ellipsis;
+}
+.field ::-webkit-datetime-edit,
+.field ::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+/* iOS centers the date */
+.field ::-webkit-date-and-time-value {
+  text-align: left;
+}
+/* Safari shows today in an empty date or time field, in a darker shade of this
+   color. The other rule is for a chosen date. */
+@supports (font: -apple-system-body) {
+  .field input:is([type="date"], [type="time"]) {
+    color: var(--white);
+  }
+  .field ::-webkit-datetime-edit,
+  .field ::-webkit-date-and-time-value {
+    color: var(--text);
+  }
+  /* The light text is hard to read on the blue of Safari */
+  .field ::-webkit-datetime-edit-day-field:focus,
+  .field ::-webkit-datetime-edit-month-field:focus,
+  .field ::-webkit-datetime-edit-year-field:focus,
+  .field ::-webkit-datetime-edit-hour-field:focus,
+  .field ::-webkit-datetime-edit-minute-field:focus,
+  .field ::-webkit-datetime-edit-ampm-field:focus {
+    background: color-mix(in srgb, var(--thread) 12%, transparent);
+    box-shadow: inset 0 -2px var(--thread);
+    outline: none;
+    color: var(--text);
+  }
+}
+/* Safari has no calendar icon. Firefox has one that cannot be replaced. */
+@supports not (-moz-appearance: none) {
+  .field input[type="date"] {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a0a10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16'/%3E%3C/svg%3E")
+      no-repeat right center / 1.25rem;
+  }
+  .field input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+  }
+}
+.field textarea {
+  resize: vertical;
+}
+.field select option {
+  background: var(--white);
+  color: var(--ink);
+}
+.field ::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.field :is(input, select, textarea):focus-visible {
+  outline-offset: 2px;
+}
+.field [aria-invalid="true"] {
+  border-bottom-style: dashed;
+}
+.form-error {
+  color: var(--red-deep);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

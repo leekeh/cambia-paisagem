@@ -1,0 +1,42 @@
+---
+import { scallopPath } from "../lib/scallop";
+
+// The matching clip path #scallop is defined once, in BaseLayout.
+---
+
+<div class="frame">
+  <div class="frame__clip"><slot /></div>
+  <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+    <path d={scallopPath} vector-effect="non-scaling-stroke"></path>
+  </svg>
+</div>
+
+<style>
+  .frame {
+    position: relative;
+  }
+  .frame__clip {
+    height: 100%;
+    clip-path: url("#scallop");
+    background: var(--blue);
+  }
+  .frame__clip :global(:is(img, video)) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  path {
+    fill: none;
+    stroke: var(--frame-thread, var(--white));
+    stroke-width: 6;
+    stroke-dasharray: 14 8;
+  }
+</style>

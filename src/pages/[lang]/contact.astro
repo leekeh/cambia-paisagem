@@ -1,130 +1,181 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import ContactForm from "../../components/ContactForm.tsx";
+import Field from "../../components/Field.astro";
+import PageHead from "../../components/PageHead.astro";
 import { getCollection } from "astro:content";
 import { useTranslations, languages, t } from "../../i18n/index";
 import type { Lang } from "../../i18n/index";
 import { MailIcon, PhoneIcon, WhatsappIcon } from "../../icons";
-import { emailAddress, phoneNumber } from "../../config";
+import { emailAddress, phoneNumber, whatsappUrl } from "../../config";
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
 }
 
 const { lang } = Astro.params as { lang: Lang };
-const tr = useTranslations(lang);
+const { contact: tr } = useTranslations(lang);
+const form = "contact";
 const allTours = await getCollection("tours");
-
-const tourOptions = allTours.map((tour) => ({
-  value: tour.data.slug,
-  label: t(tour.data.title, lang),
-}));
 ---
 
-<BaseLayout lang={lang} title={tr.contact.pageTitle}>
-  <section class="section">
-    <div class="container">
-      <div class="contact-page__layout">
-        <!-- Form column -->
-        <div class="contact-page__info">
-          <h1 style="font-family: var(--font-serif);">
-            {tr.contact.pageTitle}
-          </h1>
-          <p>
-            {tr.contact.content}
+<BaseLayout lang={lang} title={tr.pageTitle}>
+  <PageHead title={tr.pageTitle}>
+    <p class="lead measure">{tr.content}</p>
+  </PageHead>
+  <section class="cloth-white section">
+    <div class="container layout">
+      <div>
+        <!-- "post" keeps the details out of the URL if the script is not there yet -->
+        <form method="post" data-endpoint="/api/contact-form">
+          <div class="form-grid">
+            <Field
+              {form}
+              name="name"
+              label={`${tr.name} ${tr.requiredMark}`}
+              autocomplete="name"
+              required
+              wide
+              requiredError={`${tr.name} ${tr.required}`}
+            />
+            <Field
+              {form}
+              name="email"
+              type="email"
+              label={`${tr.email} ${tr.requiredMark}`}
+              autocomplete="email"
+              required
+              requiredError={`${tr.email} ${tr.required}`}
+              invalidError={tr.emailInvalid}
+            />
+            <Field
+              {form}
+              name="phone"
+              type="tel"
+              label={tr.phone}
+              autocomplete="tel"
+              invalidError={tr.phoneInvalid}
+            />
+            <Field {form} name="tour" label={tr.tour} wide>
+              <option value="">{tr.selectTour}</option>
+              {
+                allTours.map(({ data }) => (
+                  <option value={data.slug}>{t(data.title, lang)}</option>
+                ))
+              }
+            </Field>
+            <Field {form} name="message" label={tr.message} multiline wide />
+          </div>
+          <p class="form-error" role="alert" data-either-error hidden>
+            {tr.messageOrTour}
           </p>
-          <ContactForm
-            client:load
-            tours={tourOptions}
-            translations={tr.contact}
-            lang={lang}
-          />
-        </div>
-
-        <!-- Info column -->
-        <div class="contact-page__info">
-          <address class="contact-info-list">
-            <a href={`tel:${phoneNumber}`} class="contact-info-list__item">
-              <div class="contact-info-list__icon">
-                <PhoneIcon />
-              </div>
-
-              <div>
-                {phoneNumber}
-              </div>
-            </a>
-            <a href={`mailto:${emailAddress}`} class="contact-info-list__item">
-              <div class="contact-info-list__icon">
-                <MailIcon />
-              </div>
-
-              <div>{emailAddress}</div>
-            </a>
-
-            <a
-              href={`https://wa.me/${phoneNumber.replaceAll(" ", "").replaceAll("+", "")}`}
-              class="contact-info-list__item"
-            >
-              <div class="contact-info-list__icon">
-                <WhatsappIcon />
-              </div>
-
-              <div>{tr.contact.whatsapp}</div>
-            </a>
-          </address>
-        </div>
+          <p class="form-error" role="alert" data-error hidden>{tr.error}</p>
+          <button type="submit" class="btn">{tr.submit}</button>
+        </form>
+        <p class="lead" data-success tabindex="-1" hidden>{tr.success}</p>
       </div>
+
+      <address>
+        <a href={`tel:${phoneNumber.replaceAll(" ", "")}`}>
+          <PhoneIcon />{phoneNumber}
+        </a>
+        <a href={`mailto:${emailAddress}`}><MailIcon />{emailAddress}</a>
+        <a href={whatsappUrl()}><WhatsappIcon />{tr.whatsapp}</a>
+      </address>
     </div>
-
-    <style>
-      .contact-page__layout {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: var(--space-16);
-        align-items: start;
-      }
-
-      .contact-page__info h1 {
-        font-size: var(--text-3xl);
-        font-weight: 400;
-        margin-bottom: var(--space-6);
-      }
-
-      .contact-page__info p {
-        color: var(--color-text-muted);
-        margin-bottom: var(--space-8);
-      }
-
-      .contact-info-list {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-4);
-      }
-
-      .contact-info-list__item {
-        display: flex;
-        align-items: center;
-        gap: var(--space-4);
-        font-size: var(--text-base);
-      }
-
-      .contact-info-list__icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: var(--color-surface);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        font-size: var(--text-lg);
-      }
-
-      @media (max-width: 768px) {
-        .contact-page__layout {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
   </section>
 </BaseLayout>
+
+<style>
+  .lead {
+    font-size: var(--text-lg);
+    margin-top: var(--space-3);
+  }
+  .layout {
+    display: grid;
+    gap: var(--space-12) var(--space-24);
+    align-items: start;
+  }
+  .form-error {
+    margin-top: var(--space-4);
+  }
+  /* One sewn sheet: label and answer share a cell, with seams between the cells */
+  .form-grid {
+    gap: 0;
+    border: 2px solid var(--thread);
+    border-radius: var(--radius);
+  }
+  .form-grid :global(.field) {
+    gap: 0;
+    transition: background-color 200ms var(--ease-out);
+  }
+  .form-grid :global(.field + .field) {
+    border-top: var(--stitch) var(--thread);
+  }
+  .form-grid :global(.field label) {
+    padding: var(--space-3) var(--space-4) 0;
+  }
+  .form-grid :global(.field :is(input, select, textarea)) {
+    min-height: 0;
+    padding: var(--space-1) var(--space-4) var(--space-3);
+    border: 0;
+  }
+  .form-grid :global(.field :is(input, select)) {
+    height: 2.75rem;
+  }
+  .form-grid :global(.field textarea) {
+    min-height: 7rem;
+  }
+  .form-grid :global(.field select) {
+    padding-right: 3rem;
+    background-position: right var(--space-4) top 0.4rem;
+  }
+  .form-grid :global(.field .form-error) {
+    margin: 0;
+    padding: 0 var(--space-4) var(--space-3);
+  }
+  .form-grid :global(.field:hover) {
+    background-color: color-mix(in oklab, var(--thread) 4%, var(--ground));
+  }
+  .form-grid :global(.field:has([aria-invalid="true"])) {
+    background-color: color-mix(in oklab, var(--thread) 9%, var(--ground));
+  }
+  /* The whole cell shows the focus */
+  .form-grid :global(.field :is(input, select, textarea):focus-visible) {
+    outline: none;
+  }
+  .form-grid :global(.field:has(:is(input, select, textarea):focus-visible)) {
+    outline: 3px solid var(--thread);
+    outline-offset: -2px;
+    border-radius: var(--radius);
+  }
+  @media (min-width: 600px) {
+    /* The phone number, next to the email */
+    .form-grid :global(.field:nth-child(3)) {
+      border-left: var(--stitch) var(--thread);
+    }
+  }
+  form .btn {
+    margin-top: var(--space-6);
+  }
+  address {
+    display: grid;
+    font-size: var(--text-lg);
+  }
+  address a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    border-bottom: var(--stitch) var(--thread);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  address a:hover {
+    text-decoration: underline;
+  }
+  @media (min-width: 900px) {
+    .layout {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+</style>

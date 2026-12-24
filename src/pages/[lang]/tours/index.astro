@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import ToursFilter from "../../../components/ToursFilter.tsx";
+import PageHead from "../../../components/PageHead.astro";
+import TourCard from "../../../components/TourCard.astro";
 import { getCollection } from "astro:content";
 import { useTranslations, languages, t } from "../../../i18n/index";
 import type { Lang } from "../../../i18n/index";
@@ -14,11 +15,15 @@ export async function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 const tr = useTranslations(lang);
 
-const allTours = await getCollection("tours");
+const shortest = (duration: number | number[]) => Math.min(...[duration].flat());
+const longest = (duration: number | number[]) => Math.max(...[duration].flat());
+
+const allTours = (await getCollection("tours")).sort(
+  (a, b) => shortest(a.data.duration) - shortest(b.data.duration),
+);
 const allReviews = await getCollection("reviews");
 
-// Pre-optimise images so we can pass URLs to the client-side component
-const toursData = await Promise.all(
+const schemaTours = await Promise.all(
   allTours.map(async (tour) => {
     const img = await getImage({
       src: tour.data.image,
@@ -30,11 +35,7 @@ const toursData = await Promise.all(
       title: t(tour.data.title, lang),
       description: t(tour.data.description, lang),
       price: tour.data.price,
-      duration: tour.data.duration,
       imageUrl: img.src,
-      href: `/${lang}/tours/${tour.data.slug}`,
-      viewMoreLabel: tr.home.viewMore,
-      fromLabel: tr.tours.from,
       reviews: allReviews.filter((r) => r.data.tourSlug === tour.data.slug),
     };
   }),
@@ -44,7 +45,7 @@ const toursData = await Promise.all(
 const itemListSchema = buildItemListSchema({
   label: tr.tours.pageTitle,
   lang,
-  tours: toursData,
+  tours: schemaTours,
   site: Astro.site,
 });
 ---
@@ -54,56 +55,152 @@ const itemListSchema = buildItemListSchema({
   title={tr.tours.pageTitle}
   structuredData={itemListSchema}
 >
-  <section class="section">
+  <PageHead title={tr.tours.pageTitle} />
+  <section class="cloth-white section">
     <div class="container">
-      <h1 class="section-title" style="font-family: var(--font-serif);">
-        {tr.tours.pageTitle}
-      </h1>
+      <div class="controls">
+        <!-- Works without a script: see :has() in the styles -->
+        <fieldset>
+          <legend>{tr.tours.duration}</legend>
+          <label>
+            <input type="radio" name="duration" value="all" checked />
+            <span>{tr.tours.all}</span>
+          </label>
+          <label>
+            <input type="radio" name="duration" value="short" />
+            <span>{tr.tours.halfDay}</span>
+          </label>
+          <label>
+            <input type="radio" name="duration" value="full" />
+            <span>{tr.tours.fullDay}</span>
+          </label>
+        </fieldset>
+        <div class="field">
+          <label for="sort">{tr.tours.sortLabel}</label>
+          <select id="sort">
+            <option value="duration">{tr.tours.sortDuration} ↑</option>
+            <option value="-duration">{tr.tours.sortDuration} ↓</option>
+            <option value="price">{tr.tours.sortPrice} ↑</option>
+            <option value="-price">{tr.tours.sortPrice} ↓</option>
+          </select>
+        </div>
+      </div>
 
-      <ToursFilter
-        client:load
-        tours={toursData}
-        lang={lang}
-        translations={{
-          sortLabel: tr.tours.sortLabel,
-          sortPrice: tr.tours.sortPrice,
-          sortDuration: tr.tours.sortDuration,
-          filterDurationMax: tr.tours.filterDurationMax,
-          filterDurationMin: tr.tours.filterDurationMin,
-          noResults: tr.tours.noResults,
-        }}
-      />
+      <ul class="tours">
+        {
+          allTours.map((tour) => (
+            <li
+              data-price={tour.data.price}
+              data-duration={shortest(tour.data.duration)}
+              data-short={shortest(tour.data.duration) <= 5}
+              data-full={longest(tour.data.duration) > 5}
+            >
+              <TourCard
+                tour={tour}
+                lang={lang}
+                sizes="(min-width: 1000px) 380px, (min-width: 600px) 50vw, 100vw"
+              />
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="conditions measure">
+        <strong>{tr.tours.sharedConditionsTitle}:</strong>
+        {tr.tours.sharedConditionsMinGuests}
+        {tr.tours.sharedConditionsSmallGroups}
+        {tr.tours.sharedConditionsExclusions}
+        {tr.tours.sharedConditionsTransfers}
+        <a href={`/${lang}/#transfer`}>{tr.tours.sharedConditionsTransfersLink}</a>
+      </p>
     </div>
-  </section>
-  <section class="section">
-    <p class="tours-page__conditions-note">
-      <strong>{tr.tours.sharedConditionsTitle}:</strong>
-      {` `}
-      {tr.tours.sharedConditionsMinGuests}
-      {` `}
-      {tr.tours.sharedConditionsSmallGroups}
-      {` `}
-      {tr.tours.sharedConditionsExclusions}
-      {` `}
-      {tr.tours.sharedConditionsTransfers}
-      {` `}
-      <a href={`/${lang}/#transfer`} class="tours-page__conditions-note-link"
-        >{tr.tours.sharedConditionsTransfersLink}</a
-      >
-    </p>
   </section>
 </BaseLayout>
 
+<script>
+  document.addEventListener("change", (event) => {
+    if (!(event.target instanceof HTMLSelectElement)) return;
+    if (event.target.id !== "sort") return;
+    const key = event.target.value.replace("-", "");
+    const direction = event.target.value.startsWith("-") ? -1 : 1;
+    const list = document.querySelector(".tours")!;
+    const items = [...list.querySelectorAll<HTMLElement>(":scope > li")];
+    items.sort(
+      (a, b) => direction * (Number(a.dataset[key]) - Number(b.dataset[key])),
+    );
+    list.append(...items);
+  });
+</script>
+
 <style>
-  .tours-page__conditions-note {
-    padding: var(--space-4);
-    border-radius: var(--radius-md);
-    color: var(--color-text-muted);
-    line-height: 1.6;
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    border: 0;
+  }
+  legend {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-2);
+  }
+  fieldset label {
+    position: relative;
+    cursor: pointer;
+  }
+  fieldset input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  fieldset span {
+    display: block;
+    padding: 0.5rem 1rem;
+    border: var(--stitch) var(--blue);
+    border-radius: var(--radius);
+    font-weight: 700;
+  }
+  fieldset :checked + span {
+    background: var(--blue);
+    color: var(--white);
+  }
+  fieldset :focus-visible + span {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+  }
+  .field {
+    min-width: 12rem;
   }
 
-  .tours-page__conditions-note-link {
-    color: var(--color-primary);
-    text-decoration: underline;
+  .tours {
+    display: grid;
+    gap: var(--space-12) var(--space-8);
+  }
+  @media (min-width: 600px) {
+    .tours {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1000px) {
+    .tours {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .container:has([value="short"]:checked) [data-short="false"],
+  .container:has([value="full"]:checked) [data-full="false"] {
+    display: none;
+  }
+  .conditions {
+    margin-top: var(--space-16);
+    color: var(--muted);
   }
 </style>

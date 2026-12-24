@@ -7,38 +7,56 @@ A platform for booking private tours in Lisbon, Portugal. Hosted at [cambiatours
 
 ## Commands 👩‍💻
 
+The Node.js and pnpm versions are set in `package.json`. If you use [mise](https://mise.jdx.dev), run `mise trust` and `mise install` once to get them.
+
 All commands are run from the root of the project, from a terminal:
 
 | Command                       | Action                                                                         |
 | :---------------------------- | :----------------------------------------------------------------------------- |
 | `pnpm install`                | Installs dependencies                                                          |
 | `pnpm run dev`                | Starts local dev server at `localhost:4321`                                    |
-| `pnpm run build`              | Build your production site to `./dist/`                                        |
+| `pnpm run build`              | Build your site to `./.cloudflare/output/`                                     |
+| `pnpm check`                  | Checks types, unused code and the email tests. Run it before you push          |
 | `pnpm run preview`            | Preview your build locally, before deploying                                   |
 | `pnpm run optimize-resources` | Optimize `.png`, `.jpg`, `.avif` resources in the assets directory             |
 | `pnpm run generate-qr-codes`  | Generates a QR Code for each available tour. Output can be found at `./output` |
 | `pnpm run astro ...`          | Run CLI commands like `astro add`, `astro check`                               |
 | `pnpm run astro -- --help`    | Get help using the Astro CLI                                                   |
 
+## Deployment 🚀
+
+Cloudflare builds and deploys automatically from GitHub. The Worker is configured in `cloudflare.config.ts`, and these commands are set in the dashboard under Settings > Build:
+
+- Build command: `pnpm build`
+- Deploy command: `npx cf deploy --prebuilt`
+- Version command (non-production branches): `npx cf workers versions create --prebuilt`
+
+`RESEND_API_KEY`, `FROM_EMAIL` and `CONTACT_EMAIL` must be stored as secrets under Settings > Variables and Secrets. Plain text variables set there are removed on deploy.
+
 ## Code guidelines 🤖
 
-Use Astro if possible to improve static rendering and performance. We use React for interactive UI, with Mantine for components. Use plain CSS for styling, using CSS modules. Use CSS variables for colors and fonts. If you are missing a variable, add it to the `:root` selector in `src/styles/global.css`. For icons, use the [Tabler Icons](https://tabler-icons.io/) library. Follow these guidelines to maintain consistency and readability in the codebase. Ensure images are optimized before pushing them to the repository, using the provided optimization script.
+Use Astro if possible to improve static rendering and performance. There is no UI framework or component library: use native HTML such as `<dialog>`, `popover` and date inputs, with small scripts in `src/scripts`. Use plain CSS in the `<style>` of each component. Use CSS variables for colors and fonts. If you are missing a variable, add it to the `:root` selector in `src/styles/global.css`. For icons, use the [Tabler Icons](https://tabler-icons.io/) library. Follow these guidelines to maintain consistency and readability in the codebase. Ensure images are optimized before pushing them to the repository, using the provided optimization script.
+
+## Home page content 🏠
+
+- **Featured tours, contact details and the GetYourGuide link:** `src/config.ts`.
+- **Theme songs:** add `en.mp3`, `pt.mp3` and `de.mp3` to `src/assets/audio`. The play button appears for each language that has a file.
+- **Hero video:** `src/assets/video`. Keep it short, silent and below 2 MB.
+- **Placeholders:** search the code for `PLACEHOLDER` to find what still needs real content.
+
+The look is described in `DESIGN.md`.
 
 ## Image optimization 📸
 
 Although we also use the built-in Astro image optimization features, we want to optimize the images before adding them to the project, to reduce the size of the repository. To optimize the images, run the following command in the terminal:
 
 ```sh
-./optimize_resources.sh
+pnpm optimize-resources
 ```
 
-This script will reduce the quality of the images to 80% and resize them to a maximum dimension of 860 pixels, while maintaining the aspect ratio. The optimized images will be saved in the same directory as the original images, with snake case names and the png format. The script requires `imagemagick` to be installed on your system. You can install it using Homebrew on macOS:
+This script converts `.png`, `.jpg` and `.avif` images to WebP with a quality of 95%, and resizes them to a maximum dimension of 1024 pixels, while maintaining the aspect ratio. The optimized images are saved in the same directory with snake case names, and replace the original images. If a conversion fails, the original image is kept.
 
-```sh
-brew install imagemagick
-```
-
-You can tweak the optimization settings by changing the `QUALITY` and `MAX_DIMENSION` variables in the script. The script will process all images in the specified directories, so make sure to add any new directories that contain images to the `DIRECTORIES` array.
+You can tweak the optimization settings by changing the `QUALITY` and `MAX_DIMENSION` values in `optimize_resources.mjs`. The script processes all images in `src/assets/images`, including new directories.
 
 ## Generating QR Code for the Tours 🤳
 
@@ -66,6 +84,6 @@ The generated QR codes will be named after it's tour's name and can be found at 
 - ~~add tours received in email~~
 - ~~properly configure environmental variables for production and development~~
 - Add support for web mcp to send email requests
-- add rate limiting to the contact apis
+- ~~add rate limiting to the contact apis~~
 - redirect on the server automatically to the correct language based on the browser settings. Dependent on https://github.com/withastro/astro/pull/15686
 - ~~fix env vars in production~~

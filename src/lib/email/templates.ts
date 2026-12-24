@@ -16,7 +16,7 @@ Detalhes:
 | Idioma utilizado  | {{lang}}   |
 | Número de pessoas | {{guests}} |
 | Data solicitada   | {{date}}   |
-| Nota              | {{note}}   |
+| Nota              | {{notes}}  |
 `;
 
 export const ownerContactTemplate = `Subject: Nova mensagem recebida no Cambia Paisagem!
@@ -33,6 +33,7 @@ Informações de contacto:
 | ---------------- | --------- |
 | Email            | {{email}} |
 | Telemóvel        | {{phone}} |
+| Tour             | {{tour}}  |
 | Idioma utilizado | {{lang}}  |
 `;
 
@@ -47,8 +48,8 @@ Olá Nuno 🛸
 Detalhes:
 
 | Nome              | {{name}}    |
-| Tipo              | {{type}}    |
 | ----------------- | ----------- |
+| Tipo              | {{type}}    |
 | Partida           | {{pickup}}  |
 | Destino           | {{dropoff}} |
 | Email             | {{email}}   |

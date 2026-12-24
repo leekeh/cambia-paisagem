@@ -25,3 +25,14 @@ export function validatePhone(phone: string): string | null {
   }
   return null;
 }
+
+/**
+ * Validates the name. The auto-reply email repeats it, so it must not carry links.
+ * Returns error message if invalid, null if valid.
+ */
+export function validateName(name: string): string | null {
+  if (name.length > 80 || /[/@]|www\.|\.[a-z]{2,}/.test(name)) {
+    return "Name format invalid";
+  }
+  return null;
+}

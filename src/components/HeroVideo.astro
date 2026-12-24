@@ -1,0 +1,75 @@
+---
+// Video: https://www.pexels.com/video/aerial-footage-of-a-castle-10192230/
+import type { Lang } from "../i18n/index";
+import { useTranslations } from "../i18n/index";
+import { Image } from "astro:assets";
+import poster from "../assets/video/pena_palace.webp";
+import video from "../assets/video/pena_palace.mp4?url";
+
+interface Props {
+  lang: Lang;
+}
+
+const { a11y } = useTranslations(Astro.props.lang);
+---
+
+<Image
+  src={poster}
+  alt="Palácio da Pena, Sintra"
+  widths={[640, 960, 1600]}
+  sizes="(min-width: 1000px) 880px, 100vw"
+  loading="eager"
+  fetchpriority="high"
+/>
+<!-- src/scripts/site.ts loads the video, unless the visitor prefers less motion or data -->
+<video data-src={video} muted loop playsinline aria-hidden="true"></video>
+<button
+  type="button"
+  data-video-toggle
+  data-play={a11y.playVideo}
+  data-pause={a11y.pauseVideo}
+  aria-label={a11y.playVideo}
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path class="play" d="M8 5l11 7-11 7z"></path>
+    <path class="pause" d="M8 5v14M16 5v14"></path>
+  </svg>
+</button>
+
+<style>
+  video {
+    position: absolute;
+    inset: 0;
+  }
+  video:not([src]) {
+    visibility: hidden;
+  }
+  button {
+    position: absolute;
+    right: var(--space-4);
+    bottom: var(--video-button-bottom, var(--space-4));
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--blue);
+  }
+  svg {
+    width: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .play {
+    fill: currentColor;
+  }
+  [data-playing] .play,
+  button:not([data-playing]) .pause {
+    display: none;
+  }
+</style>

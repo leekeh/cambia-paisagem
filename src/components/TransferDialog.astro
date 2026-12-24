@@ -1,0 +1,86 @@
+---
+import type { Lang } from "../i18n/index";
+import { useTranslations } from "../i18n/index";
+import Dialog from "./Dialog.astro";
+import Field from "./Field.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { transfer: tr, home } = useTranslations(lang);
+const form = "transfer";
+---
+
+<Dialog
+  id="transfer-dialog"
+  title={tr.title}
+  endpoint="/api/transfer"
+  submitLabel={tr.submit}
+  cancelLabel={tr.cancel}
+  closeLabel={tr.close}
+  successMessage={tr.success}
+  errorMessage={tr.error}
+>
+  <Field {form} name="type" label={tr.service} wide>
+    <option value="airport-cruise-transfer">{home.airportTransferTitle}</option>
+    <option value="private-taxi">{home.privateTaxiTitle}</option>
+  </Field>
+  <Field
+    {form}
+    name="pickup"
+    label={`${tr.pickup} ${tr.requiredMark}`}
+    placeholder={tr.pickupPlaceholder}
+    required
+    requiredError={`${tr.pickup} ${tr.required}`}
+  />
+  <Field
+    {form}
+    name="dropoff"
+    label={`${tr.dropoff} ${tr.requiredMark}`}
+    placeholder={tr.dropoffPlaceholder}
+    required
+    requiredError={`${tr.dropoff} ${tr.required}`}
+  />
+  <Field {form} name="date" type="date" label={tr.date} />
+  <Field {form} name="time" type="time" label={tr.time} />
+  <Field
+    {form}
+    name="name"
+    label={`${tr.name} ${tr.requiredMark}`}
+    autocomplete="name"
+    required
+    requiredError={`${tr.name} ${tr.required}`}
+  />
+  <Field
+    {form}
+    name="people"
+    type="number"
+    label={tr.people}
+    min="1"
+    max="20"
+    value="1"
+    required
+    requiredError={`${tr.people} ${tr.required}`}
+  />
+  <Field
+    {form}
+    name="email"
+    type="email"
+    label={`${tr.email} ${tr.requiredMark}`}
+    autocomplete="email"
+    required
+    requiredError={`${tr.email} ${tr.required}`}
+    invalidError={tr.emailInvalid}
+  />
+  <Field
+    {form}
+    name="phone"
+    type="tel"
+    label={tr.phone}
+    autocomplete="tel"
+    invalidError={tr.phoneInvalid}
+  />
+  <Field {form} name="note" label={tr.note} multiline wide />
+</Dialog>

@@ -1,8 +1,9 @@
 ---
 import "../styles/global.css";
-import "../styles/leaflet.css";
+import { ClientRouter } from "astro:transitions";
 import Nav from "../components/Nav.astro";
 import SEO from "../components/SEO.astro";
+import { scallopPath } from "../lib/scallop";
 
 import type { Lang } from "../i18n/index";
 import { useTranslations } from "../i18n/index";
@@ -46,36 +47,39 @@ const pageDesc = description ?? t.meta.description;
       structuredData={structuredData}
     />
     <link rel="icon" type="image/jpeg" href="/favicon.jpeg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <ClientRouter />
   </head>
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <clipPath id="scallop" clipPathUnits="objectBoundingBox">
+        <path d={scallopPath}></path>
+      </clipPath>
+    </svg>
     <Nav lang={lang} />
     <main>
       <slot />
     </main>
-    <footer class="footer">
+    <footer class="cloth-red footer">
       <div class="container">
         <p>
           &copy; {new Date().getFullYear()}
-          {t.meta.siteName}. All rights reserved. Made with ❤️ by
+          {t.meta.siteName}. {t.meta.rights} Made with ❤️ by
           <a href="https://www.leekeh.com/" target="_blank">leekeh</a>.
         </p>
       </div>
     </footer>
+    <script>
+      import "../scripts/site";
+    </script>
   </body>
 </html>
 
 <style>
   .footer {
-    border-top: 1px solid var(--color-border);
+    --ground: var(--red-deep);
+    border-top: 4px dashed var(--white);
     padding-block: var(--space-8);
     text-align: center;
     font-size: var(--text-sm);
-    color: var(--color-text-muted);
   }
 </style>

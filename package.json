@@ -2,39 +2,37 @@
   "name": "cambiapaisagem",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.15.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.22.0"
+    }
+  },
   "scripts": {
     "dev": "astro dev --host",
     "build": "astro build",
-    "check": "astro check && knip",
+    "check": "astro check && knip && pnpm test",
+    "test": "node --test",
     "preview": "astro preview",
     "astro": "astro",
-    "optimize-resources": "bash optimize_resources.sh",
+    "optimize-resources": "node optimize_resources.mjs",
     "generate-qr-codes": "bash generate_qr_codes.sh"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.9",
-    "@astrojs/cloudflare": "^13.5.1",
-    "@astrojs/react": "^5.0.5",
-    "@astrojs/sitemap": "^3.7.2",
-    "@mantine/core": "^9.2.1",
-    "@mantine/dates": "^9.2.1",
-    "@mantine/form": "^9.2.1",
-    "@mantine/hooks": "^9.2.1",
-    "astro": "^6.3.3",
-    "dayjs": "^1.11.20",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2",
     "leaflet": "^1.9.4",
-    "react": "^19.2.6",
-    "react-dom": "^19.2.6",
-    "resend": "^6.12.3",
-    "sharp": "^0.34.5",
-    "wrangler": "^4.91.0"
+    "resend": "^6.47.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.21",
-    "@types/node": "^25.8.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "knip": "^6.13.1",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^26.6.12",
+    "cf": "^1.1.0",
+    "knip": "^6.56.2",
     "typescript": "^6.0.3"
   }
 }
