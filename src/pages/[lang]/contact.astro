@@ -98,6 +98,62 @@ const allTours = await getCollection("tours");
   .form-error {
     margin-top: var(--space-4);
   }
+  /* One sewn sheet: label and answer share a cell, with seams between the cells */
+  .form-grid {
+    gap: 0;
+    border: 2px solid var(--thread);
+    border-radius: var(--radius);
+  }
+  .form-grid :global(.field) {
+    gap: 0;
+    transition: background-color 200ms var(--ease-out);
+  }
+  .form-grid :global(.field + .field) {
+    border-top: var(--stitch) var(--thread);
+  }
+  .form-grid :global(.field label) {
+    padding: var(--space-3) var(--space-4) 0;
+  }
+  .form-grid :global(.field :is(input, select, textarea)) {
+    min-height: 0;
+    padding: var(--space-1) var(--space-4) var(--space-3);
+    border: 0;
+  }
+  .form-grid :global(.field :is(input, select)) {
+    height: 2.75rem;
+  }
+  .form-grid :global(.field textarea) {
+    min-height: 7rem;
+  }
+  .form-grid :global(.field select) {
+    padding-right: 3rem;
+    background-position: right var(--space-4) top 0.4rem;
+  }
+  .form-grid :global(.field .form-error) {
+    margin: 0;
+    padding: 0 var(--space-4) var(--space-3);
+  }
+  .form-grid :global(.field:hover) {
+    background-color: color-mix(in oklab, var(--thread) 4%, var(--ground));
+  }
+  .form-grid :global(.field:has([aria-invalid="true"])) {
+    background-color: color-mix(in oklab, var(--thread) 9%, var(--ground));
+  }
+  /* The whole cell shows the focus */
+  .form-grid :global(.field :is(input, select, textarea):focus-visible) {
+    outline: none;
+  }
+  .form-grid :global(.field:has(:is(input, select, textarea):focus-visible)) {
+    outline: 3px solid var(--thread);
+    outline-offset: -2px;
+    border-radius: var(--radius);
+  }
+  @media (min-width: 600px) {
+    /* The phone number, next to the email */
+    .form-grid :global(.field:nth-child(3)) {
+      border-left: var(--stitch) var(--thread);
+    }
+  }
   form .btn {
     margin-top: var(--space-6);
   }
