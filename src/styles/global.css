@@ -322,6 +322,64 @@ h3 {
   border-radius: 0;
   caret-color: var(--thread);
 }
+/* Browsers size and decorate these differently: draw them ourselves */
+.field :is(input, select) {
+  appearance: none;
+  height: 3rem;
+}
+.field input[type="number"] {
+  appearance: textfield;
+}
+.field ::-webkit-inner-spin-button {
+  appearance: none;
+}
+.field select {
+  padding-right: 1.75rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a0a10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right center / 1.25rem;
+  text-overflow: ellipsis;
+}
+.field ::-webkit-datetime-edit,
+.field ::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+/* iOS centers the date */
+.field ::-webkit-date-and-time-value {
+  text-align: left;
+}
+/* Safari shows today in an empty date or time field, in a darker shade of this
+   color. The other rule is for a chosen date. */
+@supports (font: -apple-system-body) {
+  .field input:is([type="date"], [type="time"]) {
+    color: var(--white);
+  }
+  .field ::-webkit-datetime-edit,
+  .field ::-webkit-date-and-time-value {
+    color: var(--text);
+  }
+  /* The light text is hard to read on the blue of Safari */
+  .field ::-webkit-datetime-edit-day-field:focus,
+  .field ::-webkit-datetime-edit-month-field:focus,
+  .field ::-webkit-datetime-edit-year-field:focus,
+  .field ::-webkit-datetime-edit-hour-field:focus,
+  .field ::-webkit-datetime-edit-minute-field:focus,
+  .field ::-webkit-datetime-edit-ampm-field:focus {
+    background: color-mix(in srgb, var(--thread) 12%, transparent);
+    box-shadow: inset 0 -2px var(--thread);
+    outline: none;
+    color: var(--text);
+  }
+}
+/* Safari has no calendar icon. Firefox has one that cannot be replaced. */
+@supports not (-moz-appearance: none) {
+  .field input[type="date"] {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a0a10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16'/%3E%3C/svg%3E")
+      no-repeat right center / 1.25rem;
+  }
+  .field input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+  }
+}
 .field textarea {
   resize: vertical;
 }
